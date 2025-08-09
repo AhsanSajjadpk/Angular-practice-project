@@ -1,0 +1,98 @@
+.hero {
+  /* background: url('https://images.pexels.com/photos/159872/book-open-pages-literature-159872.jpeg?cs=srgb&dl=pexels-pixabay-159872.jpg&fm=jpg') no-repeat center center/cover; */
+  /* background: url('https://www.shutterstock.com/image-photo/blockchain-technology-concept-revolutionizing-industries-600nw-2481711293.jpg') no-repeat center center/cover; */
+  /* background: url('https://academy.iccwbo.org/wp-content/uploads/2025/01/block-chain-trade-finance-1920x1069-1.jpg') no-repeat center center/cover; */
+  /* background: url('https://images.unsplash.com/photo-1639322537231-2f206e06af84?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8YmxvY2slMjBjaGFpbnxlbnwwfHwwfHx8MA%3D%3D') no-repeat center center/cover; */
+  background: url('https://rejolut.com/wp-content/uploads/2022/02/blockchain-net2.png') no-repeat center center/cover;
+  color: white;
+  text-align: center;
+  padding: 4rem 2rem;
+  height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+.red{
+  color: red;
+}
+.yellow{
+  color: yellow;
+  
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.btn {
+  background-color: orange;
+  color: black;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background-color: rgb(194, 126, 0);
+}
+
+h2{
+   animation: slideIn 1s ease-in forwards;
+}
+h3{
+   animation: slideIn 1.2s ease-in forwards;
+}
+h4{
+   animation: slideIn 1.3s ease-in forwards;
+   color: rgb(42, 38, 38);
+   font-weight: bold;
+}
+p{
+   animation: fadeIn 1.5s ease-in forwards;
+}
+.btn{
+   animation: slideIn 1.6s ease-in forwards;
+}
+
+
+
+
+/* Key Frame  */
+
+@keyframes slideIn {
+    from {
+        transform: translateY(80px);
+    }
+    
+    to {
+        transform: translateY(0px);
+        
+    }   
+}
+
+
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+        
+    }
+    
+    to {
+        opacity: 1;
+        transform: scale(1);
+        
+
+    }
+
+}

@@ -1,0 +1,34 @@
+<div class="form-container">
+  <form #categoryForm="ngForm" (ngSubmit)="onSave(categoryForm)">
+    <h2>Company Category</h2>
+
+    <div class="form-group">
+      <label for="companyCode">Company Code</label>
+      <input
+        type="text"
+        id="companyCode"
+        name="companyCode"
+        [(ngModel)] = "CategoryObj.code"
+        required
+        placeholder="Enter company code"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="category">Category</label>
+      <input
+        type="text"
+        id="category"
+        name="category"
+        [(ngModel)] = "CategoryObj.category"
+        required
+        placeholder="Enter category"
+      />
+    </div>
+
+    <div class="form-buttons">
+      <button type="submit" (click)="onSaveCategory()" [disabled]="!categoryForm.valid">Save</button>
+      <button type="button" (click)="onUndo(categoryForm)">Undo</button>
+    </div>
+  </form>
+</div>

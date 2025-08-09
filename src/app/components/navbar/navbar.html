@@ -1,0 +1,29 @@
+<nav class="mainnavbar">
+  <div class="nav-logo">
+     <a routerLink="/">CRM</a>
+  </div>
+  <!-- <div class="navbar-logo">
+
+    <img src="https://www.sanaullah.co/wp-content/uploads/2020/07/SCo_logo-removebg-preview-1.png" alt="Logo">
+    
+  </div> -->
+  <div class="navbar-links">
+    <a routerLink="home" routerLinkActive="active-link">Home</a>
+    <a routerLink="company-type" routerLinkActive="active-link">Type</a>
+    <a routerLink="company-category" routerLinkActive="active-link">Category</a>
+    <a routerLink="service" routerLinkActive="active-link">Service</a>
+    <!-- <a routerLink="details" routerLinkActive="active-link">Details</a> -->
+    <a routerLink="company-list" routerLinkActive="active-link">Companies</a>
+    <a routerLink="" routerLinkActive="active-link" (click)="LogOut()">Log Out</a>
+  </div>
+  <button class="navbar-toggle" (click)="toggleMenu()">☰</button>
+  <div class="mobile-menu" [class.open]="menuOpen">
+    <a routerLink="/home" routerLinkActive="active-link" (click)="closeMenu()">Home</a>
+    <a routerLink="/company-type" routerLinkActive="active-link" (click)="closeMenu()">Type</a>
+    <a routerLink="/company-category" routerLinkActive="active-link" (click)="closeMenu()">Category</a>
+    <a routerLink="/service" routerLinkActive="active-link" (click)="closeMenu()">Service</a>
+    <!-- <a routerLink="/details" routerLinkActive="active-link" (click)="closeMenu()">Details</a> -->
+    <a routerLink="/company-list" routerLinkActive="active-link" (click)="closeMenu()">Companies</a>
+    <a routerLink="/" routerLinkActive="active-link" (click)="closeMenu(); LogOut()">LogOut</a>
+  </div>
+</nav>

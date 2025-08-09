@@ -1,0 +1,194 @@
+<div class="container-fluid mt-3 row">
+  <div class="col-12 d-flex flex-row-reverse">
+    <button type="button" class="btn btn-secondary" (click)="goTOList()">
+      Go Back
+    </button>
+  </div>
+
+  <form #detailForm="ngForm" (ngSubmit)="onSave(detailForm)">
+    <div class="m-2 row mb-3">
+      <div class="col-6">
+        <!-- <label class="mb-2" for="category">Parent Company:</label>
+      <select name="category" id="category" class="form-control"   [(ngModel)]="companyObj.parentId">
+        <option value="" disabled selected hidden>None</option>   
+        <option *ngFor="" value=""></option>
+
+      </select> -->
+        <label class="mb-2">Parent :</label>
+        <input
+          type="text"
+          class="form-control"
+          readonly
+          [value]="
+            companyObj.parent_id === 0
+              ? 'None'
+              : getParentCompanyName(companyObj.parent_id)
+          "
+        />
+      </div>
+    </div>
+
+    <div class="m-2 row mb-3">
+      <div class="col-3">
+        <label class="mb-2" for="code">Code:</label>
+        <input
+          type="text"
+          class="form-control"
+          id="code"
+          placeholder="Enter code"
+          name="code"
+          readonly
+          [(ngModel)]="companyObj.code"
+        />
+      </div>
+      <div class="col-3">
+        <label class="mb-2" for="name">Company Name:</label>
+        <input
+          type="text"
+          class="form-control"
+          id="name"
+          placeholder="Enter Company Name"
+          name="name"
+          readonly
+          [(ngModel)]="companyObj.companyName"
+        />
+      </div>
+    </div>
+
+    <div class="m-2 row mb-3">
+      <div class="col-3">
+        <label class="mb-2" for="category">Category:</label>
+        <input
+          type="text"
+          class="form-control"
+          readonly
+          [value]="getCategoryNameById(+companyObj.categoryId)"
+        />
+        <!-- [(ngModel)]="companyObj.categoryId" -->
+      </div>
+      <div class="col-3">
+        <label class="mb-2" for="contact">Contact:</label>
+        <input
+          type="text"
+          class="form-control"
+          id="contact"
+          placeholder="Enter Contact"
+          name="contact"
+          readonly
+          [(ngModel)]="companyObj.contact"
+        />
+      </div>
+    </div>
+    <div class="m-2 row">
+      <div class="col-3">
+        <label class="mb-2" for="ctype">Type:</label>
+
+        <input
+          type="text"
+          class="form-control"
+          readonly
+          [value]="getTypeNameById(+companyObj.typesId)"
+        />
+      </div>
+
+      <div class="col-3">
+        <!-- Checkbox -->
+        <div class="form-check mb-2">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            id="groupStatus"
+            name="groupStatus"
+            [disabled]="true"
+            [(ngModel)]="companyObj.active"
+          />
+          <label class="form-check-label" for="groupStatus"> Active </label>
+        </div>
+      </div>
+    </div>
+
+    <!--  -->
+    <div class="m-2 row mb-3">
+      <div class="col-6">
+        <label class="my-2" for="address">Address:</label>
+        <input
+          type="text"
+          class="form-control"
+          id="address"
+          placeholder="Enter Address"
+          name="address"
+          readonly
+          [(ngModel)]="companyObj.address"
+        />
+      </div>
+    </div>
+
+    <div
+      class="row center p-3 w-100 contact-sec"
+      *ngFor="let obj of contactDetailObj; let i = index"
+    >
+      <div class="col-4">
+        <label class="mb-2" for="name-{{ i }}">Name:</label>
+        <input
+          type="text"
+          class="form-control"
+          id="name-{{ i }}"
+          placeholder="Enter Name"
+          readonly
+          [(ngModel)]="obj.name"
+          name="name-{{ i }}"
+        />
+      </div>
+
+      <div class="col-4">
+        <label class="mb-2" for="designation-{{ i }}">Designation:</label>
+        <input
+          type="text"
+          class="form-control"
+          id="designation-{{ i }}"
+          placeholder="Enter Designation"
+          readonly
+          [(ngModel)]="obj.designation"
+          name="designation-{{ i }}"
+        />
+      </div>
+
+      <div class="col-4">
+        <label class="mb-2" for="contactno-{{ i }}">Contact No:</label>
+        <input
+          type="text"
+          class="form-control"
+          id="contactno-{{ i }}"
+          placeholder="Enter Contact no"
+          readonly
+          name="contactno-{{ i }}"
+          [(ngModel)]="obj.contactNo"
+        />
+      </div>
+    </div>
+
+    <div
+      class="row center p-3 w-100 contact-sec mt-3"
+      *ngFor="let obj of serviceDetailObj; let i = index"
+    >
+      <div class="col-4">
+        <!-- <label class="mb-2" for="service-{{i}}">Service:</label>
+    <select name="service-{{i}}" id="service-{{i}}" class="form-control"  [(ngModel)]="obj.serviceId">
+      <option *ngFor="let option of serviceOptions" value="">{{option}}</option>
+    </select> -->
+        <label class="mb-2" for="service-{{i}}">Service:</label> 
+
+        <input
+          type="text"
+          class="form-control"
+          readonly
+          [name]="'serviceId-' + i"
+          [value]="getServiceNameById(obj.serviceId)"
+        />
+      </div>
+    </div>
+
+    <!-- </div> -->
+  </form>
+  <!--  -->
+</div>

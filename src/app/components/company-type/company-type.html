@@ -1,0 +1,34 @@
+<div class="form-container">
+  <form #companyTypeForm="ngForm" (ngSubmit)="onSave(companyTypeForm)">
+    <h2>Company Type</h2>
+
+    <div class="form-group">
+      <label for="code">Code</label>
+      <input
+        type="text"
+        id="code"
+        name="code"
+        [(ngModel)]="TypeObj.code"
+        required
+        placeholder="Enter code"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="companyType">Company Type</label>
+      <input
+        type="text"
+        id="companyType"
+        name="companyType"
+        [(ngModel)]="TypeObj.types"
+        required
+        placeholder="Enter company type"
+      />
+    </div>
+
+    <div class="form-buttons">
+      <button type="submit" (click)="onSaveType()" [disabled]="!companyTypeForm.valid">Save</button>
+      <button type="button" (click)="onUndo(companyTypeForm)">Undo</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,248 @@
+<div class="container-fluid mt-3">
+  <!-- <div class="row">
+
+    <div class="col-12 d-flex flex-row-reverse">
+      <button type="button" class="btn btn-primary">Create Company</button>
+    </div>
+  </div> -->
+
+  <form #detailForm="ngForm" (ngSubmit)="onSave(detailForm)">
+    <div class="m-2 row mb-3">
+      <div class="col-6">
+        <label class="mb-2" for="parentCa">Parent Company:</label>
+        <select
+          name="parentCa"
+          id="parentCa"
+          class="form-control"
+          [(ngModel)]="formModel['ParentCompany']"
+        >
+          <!-- <option [value]= "0" selected >None</option>
+          <option *ngFor="let option of companyDetailObj" [value]="option.detailId">
+            {{ option.companyName }}
+          </option> -->
+          <option [value]="0" selected>None</option>
+
+          <ng-container *ngFor="let option of companyDetailObj">
+            <option *ngIf="option.parent_id == 0" [value]="option.detailId">
+              {{ option.companyName }}
+            </option>
+          </ng-container>
+        </select>
+      </div>
+    </div>
+
+    <div class="m-2 row mb-3">
+      <div class="col-3">
+        <label class="mb-2" for="code">Code:</label>
+        <input
+          type="text"
+          class="form-control"
+          id="code"
+          placeholder="Enter code"
+          name="code"
+          [(ngModel)]="formModel['companyCode']"
+        />
+        <!-- [(ngModel)]="companyObj.code" -->
+      </div>
+      <div class="col-3">
+        <label class="mb-2" for="name">Company Name:</label>
+        <input
+          type="text"
+          class="form-control"
+          id="name"
+          placeholder="Enter Company Name"
+          name="name"
+          [(ngModel)]="formModel['companyName']"
+        />
+        <!-- [(ngModel)]="companyObj.companyname" -->
+      </div>
+    </div>
+
+    <div class="m-2 row mb-3">
+      <div class="col-3">
+        <label class="mb-2" for="category">Category:</label>
+        <select
+          name="category"
+          id="category"
+          class="form-control"
+          [(ngModel)]="formModel['companyCategory']"
+        >
+          <!-- [(ngModel)]="companyObj.category" -->
+          <option value="" disabled selected hidden>
+            Select Category Type
+          </option>
+          <option
+            *ngFor="let option of CategoryObj"
+            [value]="option.categoryId"
+          >
+            {{ option.category }}
+          </option>
+        </select>
+      </div>
+      <div class="col-3">
+        <label class="mb-2" for="contact">Contact:</label>
+        <input
+          type="text"
+          class="form-control"
+          id="contact"
+          placeholder="Enter Contact"
+          name="contact"
+          [(ngModel)]="formModel['companyContact']"
+        />
+        <!-- [(ngModel)]="companyObj.contact" -->
+      </div>
+    </div>
+    <div class="m-2 row">
+      <div class="col-3">
+        <label class="mb-2" for="ctype">Type:</label>
+        <select
+          name="ctype"
+          id="ctype"
+          class="form-control"
+          [(ngModel)]="formModel['companyType']"
+        >
+          <!-- [(ngModel)]="companyObj.type" -->
+          <option value="" disabled selected hidden>Select Company Type</option>
+          <option *ngFor="let option of TypeObj" [value]="option.typeId">
+            {{ option.types }}
+          </option>
+        </select>
+      </div>
+
+      <div class="col-3">
+
+        <!-- Checkbox -->
+        <div class="form-check mb-2">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            id="groupStatus"
+            name="groupStatus"
+            [(ngModel)]="formModel['companyStatus']"
+          />
+          <!-- [(ngModel)]="companyObj.groupStatus" -->
+          <label class="form-check-label" for="groupStatus"> Active </label>
+        </div>
+      </div>
+    </div>
+
+    <!--  -->
+    <div class="m-2 row mb-3">
+      <div class="col-6">
+        <label class="my-2" for="address">Address:</label>
+        <input
+          type="text"
+          class="form-control"
+          id="address"
+          placeholder="Enter Address"
+          name="address"
+          [(ngModel)]="formModel['companyAddress']"
+        />
+        <!-- [(ngModel)]="companyObj.address" -->
+      </div>
+    </div>
+
+    <div
+      class="row center p-3 w-100 contact-sec"
+      *ngFor="let obj of ContactDetailObj; let i = index"
+    >
+      <div class="col-4">
+        <label class="mb-2" for="name-{{ i }}">Name:</label>
+        <input
+          type="text"
+          class="form-control"
+          id="name-{{ i }}"
+          placeholder="Enter Name"
+          name="name-{{ i }}"
+          [(ngModel)]="obj.name"
+          />
+        </div>
+        <!-- [(ngModel)]="formModel['contactName']" -->
+
+      <div class="col-4">
+        <label class="mb-2" for="designation-{{ i }}">Designation:</label>
+        <input
+          type="text"
+          class="form-control"
+          id="designation-{{ i }}"
+          placeholder="Enter Designation"
+          name="designation-{{ i }}"
+          [(ngModel)]="obj.designation"
+          />
+          <!-- [(ngModel)]="formModel['contactDesignation']" -->
+      </div>
+
+      <div class="col-4">
+        <label class="mb-2" for="contactno-{{ i }}">Contact No:</label>
+        <input
+          type="text"
+          class="form-control"
+          id="contactno-{{ i }}"
+          placeholder="Enter Contact no"
+          name="contactno-{{ i }}"
+          [(ngModel)]="obj.contactNo"
+          />
+          <!-- [(ngModel)]="formModel['contactNo']" -->
+      </div>
+    </div>
+
+    <div class="col-12 mt-5 add-btn">
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="addOtherContact()"
+      >
+        Add Other Contact
+      </button>
+    </div>
+
+    <div
+      class="row center p-3 contact-sec"
+      *ngFor="let obj of ServiceDetailObj; let i = index"
+    >
+      <div class="col-4">
+        <label class="mb-2" for="service-{{ i }}">Service:</label>
+        <select
+          name="service-{{ i }}"
+          id="service-{{ i }}"
+          class="form-control"
+          [(ngModel)]="obj.serviceId"
+          >
+          <!-- [(ngModel)]="formModel['ServiceName']" -->
+          <option value="" disabled selected hidden>Select Service</option>
+          <option *ngFor="let option of ServiceObj" [value]="option.serviceId">
+            {{ option.serviceName }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-12 mt-5 add-btn">
+      <button type="button" class="btn btn-secondary" (click)="addService()">
+        Add New Service
+      </button>
+    </div>
+
+    <div class="col-12 mt-4 btns-cols">
+      <button
+        type="submit"
+        (click)="onSaveDetails()"
+        class="m-1 btn btn-success"
+      >
+        Save
+      </button>
+      <button
+        type="button"
+        (click)="onUndo(detailForm)"
+        class="m-1 btn btn-warning"
+      >
+        Undo
+      </button>
+      <!-- <button type="button" class="m-1 btn btn-primary">View</button> -->
+      <!-- <button *ngIf="companyObj.groupCheck" (click)="onAddDetail()" type="button" class="m-1 btn btn-secondary">Details</button> -->
+    </div>
+
+    <!-- </div> -->
+  </form>
+  <!--  -->
+</div>

@@ -1,0 +1,131 @@
+<div class="container mt-3">
+  <div class="row">
+    <div class="col-12 d-flex flex-row-reverse">
+      <button type="button" class="btn btn-primary" (click)="onCreateCompany()">
+        Create Company
+      </button>
+    </div>
+  </div>
+
+  <!-- <h2>Companies Detail</h2> -->
+  <table class="table table-bordered table-hover mt-3">
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Type</th>
+        <!-- <th>Group</th> -->
+        <th>Active</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngFor="let result of companyDetailObj; let i = index">
+        <ng-container *ngIf="result.parent_id == 0">
+          
+          <!-- Parent Row -->
+          <tr>
+            <td>
+              <button class="btn btn-sm" (click)="toggleRow(i)">
+                <i class="material-symbols-rounded">
+                  <!-- {{ companyObj.expanded ? "expand_less" : "chevron_right" }} -->
+                  {{ expandedRows[i] ? "expand_less" : "chevron_right" }}
+                </i>
+                {{ result.code }}
+                
+              </button>
+            </td>
+            <td>{{ result.companyName }}</td>
+
+            <td>{{ getCategoryNameById(result.categoryId) }}</td>
+
+            <!-- <td>{{ result.typesId }}</td> -->
+            <td>{{ getTypeNameById(result.typesId) }}</td>
+
+            <!-- <td>
+            <span
+              class="badge"
+              [ngClass]="result.group ? 'bg-success' : 'bg-secondary'"
+              >
+              {{ result.group ? "Yes" : "No" }}
+            </span>
+          </td> -->
+            <td>
+              <span
+                class="badge"
+                [ngClass]="result.active ? 'bg-success' : 'bg-secondary'"
+              >
+                {{ result.active ? "Yes" : "No" }}
+              </span>
+            </td>
+            <td>
+              <button
+                class="btn btn-link text-dark px-2 mb-0"
+                (click)="onViewDetails(result.detailId)"
+              >
+                <i class="material-symbols-rounded">visibility</i>
+              </button>
+              <!-- <button
+                class="btn btn-link text-dark px-2 mb-0"
+                (click)="onEditDetails(result.detailId)"
+              >
+                <i class="material-symbols-rounded">edit</i>
+              </button> -->
+              <button
+                class="btn btn-link text-danger px-2 mb-0"
+                (click)="onDeleteDetail(result.detailId)"
+              >
+                <i class="material-symbols-rounded">delete</i>
+              </button>
+            </td>
+          </tr>
+        </ng-container>
+
+        <!-- Expanded Child Rows -->
+        <!-- <ng-container *ngIf="" class="container">
+          <tr *ngFor="let child of companyDetailObj" class="table-secondary"> -->
+        <ng-container *ngIf="expandedRows[i]" class="container">
+          
+         <ng-container *ngFor="let child of companyDetailObj">
+              <tr *ngIf="child.parent_id === result.detailId" class="table-secondary">
+            <td class="childCode">{{ child.code }}</td>
+            <td>&nbsp; &nbsp; {{ child.companyName }}</td>
+            <td>{{ getCategoryNameById(child.categoryId) }}</td>
+            <td>{{ getTypeNameById(child.typesId) }}</td>
+
+            <td>
+              <span
+                class="badge"
+                [ngClass]="child.active ? 'bg-success' : 'bg-secondary'"
+              >
+                {{ child.active ? "Yes" : "No" }}
+              </span>
+            </td>
+            <td>
+              <button
+                class="btn btn-link text-dark px-2 mb-0"
+                (click)="onViewDetails(child.detailId)"
+              >
+                <i class="material-symbols-rounded">visibility</i>
+              </button>
+              <!-- <button
+                class="btn btn-link text-dark px-2 mb-0"
+                (click)="onEditDetails(child.detailId)"
+              >
+                <i class="material-symbols-rounded">edit</i>
+              </button> -->
+              <button
+                class="btn btn-link text-danger px-2 mb-0"
+                (click)="onDeleteDetail(child.detailId)"
+              >
+                <i class="material-symbols-rounded">delete</i>
+              </button>
+            </td>
+          </tr>
+        </ng-container>
+      </ng-container>
+      </ng-container>
+    </tbody>
+  </table>
+</div>
