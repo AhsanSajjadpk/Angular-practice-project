@@ -1,0 +1,313 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report ScriptLanguage="CSharp" StartReportEvent="_StartReport" ReportInfo.Created="10/03/2021 16:12:17" ReportInfo.Modified="07/16/2025 12:28:00" ReportInfo.CreatorVersion="2020.3.7.0">
+  <ScriptText>using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Windows.Forms;
+using System.Drawing;
+using System.Data;
+using FastReport;
+using FastReport.Data;
+using FastReport.Dialog;
+using FastReport.Barcode;
+using FastReport.Table;
+using FastReport.Utils;
+
+namespace FastReport
+{
+  public class ReportScript
+  {
+    private void _StartReport(object sender, EventArgs e)
+    {
+      // Placeholder if needed in future
+    }
+    
+    private void GroupFooter1_BeforeLayout(object sender, EventArgs e)
+    {
+      double dr, cr, tot;
+      string CurrAbrv, LoseAbrv;
+
+      object drObj = Report.GetTotalValue(&quot;Debit&quot;);
+      object crObj = Report.GetTotalValue(&quot;Credit&quot;);
+
+      dr = drObj != null ? Convert.ToDouble(drObj) : 0;
+      cr = crObj != null ? Convert.ToDouble(crObj) : 0;
+      
+      tot = Convert.ToDouble(Report.GetColumnValue(&quot;Table.Balance&quot;)); // dr - cr
+
+      CurrAbrv = Report.GetParameterValue(&quot;strCompanyCurrency&quot;).ToString();
+      LoseAbrv = &quot;&quot;;
+
+      if (CurrAbrv == &quot;AED&quot;)
+      {
+        LoseAbrv = &quot;Fils&quot;;
+      }
+      else if (CurrAbrv == &quot;RS&quot;)
+      {
+        LoseAbrv = &quot;Paisas&quot;;
+      }
+
+      Text29.Text = &quot;Inwords : &quot; + (tot &gt; 0 ? NumberToWord(tot, CurrAbrv, LoseAbrv) : &quot;&quot;);
+    }
+
+    private string NumberToWord(double MyNumber, string CurSymbol, string loseSymbol)
+    {
+      string Temp; string Digits = &quot;&quot;; string Words = &quot;&quot;;
+      string MyStr = MyNumber.ToString(&quot;F2&quot;).Trim(); // Ensure 2 decimal digits
+      int DecimalPlace = MyStr.IndexOf(&quot;.&quot;);
+      string Hundreds;
+      string[] place = new string[10] { &quot; Thousand &quot;, &quot;&quot;, &quot; Hundred &quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot; };
+
+      if (DecimalPlace &gt; 0)
+      {
+        Temp = MyStr.Substring(DecimalPlace + 1).PadRight(2, '0').Substring(0, 2);
+        Digits = ConvertTens(Temp);
+        MyStr = MyStr.Substring(0, DecimalPlace);
+      }
+
+      string TM = MyStr.Length &gt;= 2 ? MyStr.Substring(MyStr.Length - 2) : MyStr;
+
+      if (MyStr.Length &gt; 0 &amp;&amp; MyStr.Length &lt;= 2)
+      {
+        if (TM.Length == 1)
+        {
+          Words = ConvertDigit(TM);
+        }
+        else
+        {
+          Words = ConvertTens(TM);
+        }
+
+         return CurSymbol + Words + &quot; and &quot; + loseSymbol + &quot; &quot; + Digits + &quot; Only&quot;;
+      }
+
+      Hundreds = ConvertHundreds(MyStr.Length &gt;= 3 ? MyStr.Substring(MyStr.Length - 3) : MyStr);
+      if (MyStr.Length &gt; 3)
+        MyStr = MyStr.Substring(0, MyStr.Length - 3);
+      else
+        MyStr = &quot;&quot;;
+
+      int iCount = 0;
+
+      while (!string.IsNullOrEmpty(MyStr))
+      {
+        Temp = MyStr.Length &gt;= 2 ? MyStr.Substring(MyStr.Length - 2) : MyStr;
+
+        if (MyStr.Length == 1)
+        {
+          if (Words.Trim() == &quot;Thousand&quot; || Words.Trim() == &quot;Hundred  Thousand&quot; || Words.Trim() == &quot;Hundred&quot;)
+          {
+            Words = ConvertDigit(Temp) + place[iCount];
+            MyStr = MyStr.Substring(0, MyStr.Length - 1);
+          }
+          else
+          {
+            Words = ConvertDigit(Temp) + place[iCount] + Words;
+            MyStr = MyStr.Substring(0, MyStr.Length - 1);
+          }
+        }
+        else
+        {
+          if (Words.Trim() == &quot;Thousand&quot; || Words.Trim() == &quot;Hundred  Thousand&quot; || Words.Trim() == &quot;Hundred&quot;)
+          {
+            Words = ConvertTens(Temp) + place[iCount];
+          }
+          else
+          {
+            if ((ConvertTens(Temp) + place[iCount]).Trim() == &quot;Hundred&quot;)
+            {
+              // Skip
+            }
+            else
+            {
+              Words = ConvertTens(Temp) + place[iCount] + Words;
+            }
+          }
+
+          MyStr = MyStr.Substring(0, MyStr.Length - 2);
+        }
+
+        iCount += 2;
+      }
+
+       return CurSymbol + &quot; &quot; +  Words + &quot; &quot; + Hundreds + &quot; and &quot; + loseSymbol + &quot; &quot; + Digits + &quot; Only&quot;;
+    }
+
+    private string ConvertHundreds(string MyNumber)
+    {
+      string Result = &quot;&quot;;
+      int num = Convert.ToInt32(MyNumber);
+      if (num == 0)
+        return &quot;&quot;;
+
+      MyNumber = MyNumber.PadLeft(3, '0');
+
+      if (MyNumber[0] != '0')
+        Result = ConvertDigit(MyNumber.Substring(0, 1)) + &quot; Hundred &quot;;
+
+      if (MyNumber[1] != '0')
+        Result += ConvertTens(MyNumber.Substring(1));
+      else
+        Result += ConvertDigit(MyNumber.Substring(2));
+
+      return Result.Trim();
+    }
+
+    private string ConvertTens(string MyTens)
+    {
+      int val = Convert.ToInt32(MyTens);
+      string Result = &quot;&quot;;
+
+      if (val &gt;= 10 &amp;&amp; val &lt;= 19)
+      {
+        switch (val)
+        {
+          case 10: return &quot;Ten&quot;;
+          case 11: return &quot;Eleven&quot;;
+          case 12: return &quot;Twelve&quot;;
+          case 13: return &quot;Thirteen&quot;;
+          case 14: return &quot;Fourteen&quot;;
+          case 15: return &quot;Fifteen&quot;;
+          case 16: return &quot;Sixteen&quot;;
+          case 17: return &quot;Seventeen&quot;;
+          case 18: return &quot;Eighteen&quot;;
+          case 19: return &quot;Nineteen&quot;;
+        }
+      }
+
+      switch (Convert.ToInt32(MyTens.Substring(0, 1)))
+      {
+        case 2: Result = &quot;Twenty &quot;; break;
+        case 3: Result = &quot;Thirty &quot;; break;
+        case 4: Result = &quot;Forty &quot;; break;
+        case 5: Result = &quot;Fifty &quot;; break;
+        case 6: Result = &quot;Sixty &quot;; break;
+        case 7: Result = &quot;Seventy &quot;; break;
+        case 8: Result = &quot;Eighty &quot;; break;
+        case 9: Result = &quot;Ninety &quot;; break;
+      }
+
+      Result += ConvertDigit(MyTens.Substring(1, 1));
+      return Result;
+    }
+
+    private string ConvertDigit(string MyDigit)
+    {
+      switch (Convert.ToInt32(MyDigit))
+      {
+        case 1: return &quot;One&quot;;
+        case 2: return &quot;Two&quot;;
+        case 3: return &quot;Three&quot;;
+        case 4: return &quot;Four&quot;;
+        case 5: return &quot;Five&quot;;
+        case 6: return &quot;Six&quot;;
+        case 7: return &quot;Seven&quot;;
+        case 8: return &quot;Eight&quot;;
+        case 9: return &quot;Nine&quot;;
+        default: return &quot;&quot;;
+      }
+    }
+    
+    private void PageHeader1_BeforePrint(object sender, EventArgs e)
+    {
+     
+    }
+  }
+}
+</ScriptText>
+  <Dictionary>
+    <XmlDataConnection Name="Connection" ConnectionString="rijcmlqtUraY/JqCtSAPa6fYp5bug2xrMOaZHBvVXFTMnHvshBVEY/o/W+EKoxeMcwXIC/lOvySyT87Vk3aGRxELB6nQkFZWppMH/7yFIanHwH/r/M=">
+      <TableDataSource Name="Table" DataType="System.Int32" Enabled="true" TableName="Table">
+        <Column Name="TransactionID" DataType="System.String"/>
+        <Column Name="TransactionDate" DataType="System.String"/>
+        <Column Name="FormatedTransactionDate" DataType="System.String"/>
+        <Column Name="PartyID" DataType="System.Int32"/>
+        <Column Name="PartyCode" DataType="System.String"/>
+        <Column Name="PartyName" DataType="System.String"/>
+        <Column Name="BranchID" DataType="System.Int32"/>
+        <Column Name="BranchName" DataType="System.String"/>
+        <Column Name="CompanyID" DataType="System.Int32"/>
+        <Column Name="ReferenceNo" DataType="System.String"/>
+        <Column Name="ReferenceDate" DataType="System.String"/>
+        <Column Name="FormatedReferenceDate" DataType="System.String"/>
+        <Column Name="Remarks" DataType="System.String"/>
+        <Column Name="Debit" DataType="System.Double"/>
+        <Column Name="Credit" DataType="System.Double"/>
+        <Column Name="Balance" DataType="System.Double"/>
+        <Column Name="TranType" DataType="System.String"/>
+        <Column Name="SEQ" DataType="System.Double"/>
+      </TableDataSource>
+      <TableDataSource Name="CompanyLogo" DataType="System.Int32" Enabled="true" TableName="CompanyLogo">
+        <Column Name="CompanyLogo" DataType="System.Byte[]" BindableControl="Picture"/>
+        <Column Name="BranchName" Enabled="false" DataType="System.String"/>
+      </TableDataSource>
+    </XmlDataConnection>
+    <Parameter Name="strCompanyName" DataType="System.String"/>
+    <Parameter Name="strCriteria1" DataType="System.String"/>
+    <Parameter Name="strCriteria2" DataType="System.String"/>
+    <Parameter Name="strUserID" DataType="System.String"/>
+    <Parameter Name="strAddress" DataType="System.String"/>
+    <Parameter Name="strCompanyCurrency" DataType="System.String"/>
+    <Parameter Name="strReportTitle" DataType="System.String"/>
+    <Total Name="Debit" Expression="[Table.Debit]" Evaluator="Data1" PrintOn="GroupFooter1" ResetOnReprint="true"/>
+    <Total Name="Credit" Expression="[Table.Debit]" Evaluator="Data1" PrintOn="GroupFooter1" ResetOnReprint="true"/>
+  </Dictionary>
+  <ReportPage Name="Page1" RawPaperSize="9" TopMargin="2.5" BottomMargin="2.5" Watermark.Font="Arial, 60pt">
+    <ReportTitleBand Name="ReportTitle1" Width="718.2"/>
+    <PageHeaderBand Name="PageHeader1" Top="4" Width="718.2" Height="141.75" BeforePrintEvent="PageHeader1_BeforePrint">
+      <TextObject Name="Text1" Left="113.4" Top="14.9" Width="491.4" Height="18.9" Text="[strCompanyName]" HorzAlign="Center" Font="Arial, 12pt, style=Bold"/>
+      <TextObject Name="Text3" Left="9.45" Top="115.85" Width="699.3" Height="18.9" Text="[strCriteria1]" HorzAlign="Center" Font="Arial, 9pt, style=Bold"/>
+      <TextObject Name="Text26" Left="113.4" Top="37.8" Width="491.4" Height="28.35" Text="[strAddress]" HorzAlign="Center" Font="Arial, 8pt"/>
+      <PictureObject Name="Picture1" Left="9.45" Top="16.45" Width="113.4" Height="85.05" DataColumn="CompanyLogo.CompanyLogo"/>
+      <TextObject Name="Text33" Left="9.45" Top="94.5" Width="699.3" Height="18.9" Text="[strReportTitle]" HorzAlign="Center" Font="Arial, 10pt, style=Bold"/>
+    </PageHeaderBand>
+    <GroupHeaderBand Name="GroupHeader1" Top="149.75" Width="718.2" Height="76.6" CanGrow="true" BeforePrintEvent="GroupHeader1_BeforePrint" StartNewPage="true" Condition="[Table.PartyCode]" ResetPageNumber="true">
+      <TableObject Name="Table2" Left="2" Top="56.7" Width="714.39" Height="19.9">
+        <TableColumn Name="Column1" Width="99.93"/>
+        <TableColumn Name="Column2" Width="52.68"/>
+        <TableColumn Name="Column3" Width="184.98"/>
+        <TableColumn Name="Column4" Width="90.48"/>
+        <TableColumn Name="Column5" Width="90.48"/>
+        <TableColumn Name="Column6" Width="81.03"/>
+        <TableColumn Name="Column7" Width="90.48"/>
+        <TableColumn Name="Column25" Width="24.33"/>
+        <TableRow Name="Row1" Height="19.9">
+          <TableCell Name="Cell1" Border.Lines="All" Text="Tran #" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+          <TableCell Name="Cell2" Border.Lines="All" Text="Date" Format="Custom" Format.Format="dd/MM/yyyy" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+          <TableCell Name="Cell3" Border.Lines="All" Text="Particulars" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+          <TableCell Name="Cell4" Border.Lines="All" Text="Ref #" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+          <TableCell Name="Cell5" Border.Lines="All" Text="DEBIT" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+          <TableCell Name="Cell6" Border.Lines="All" Text="CREDIT" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+          <TableCell Name="Cell7" Border.Lines="All" Text="BALANCE" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+          <TableCell Name="Cell25" Border.Lines="All" Font="Arial, 10pt"/>
+        </TableRow>
+      </TableObject>
+      <TextObject Name="Text13" Left="8.9" Top="18.9" Width="491.4" Height="18.9" Text="[Table.PartyName]" Font="Arial, 9pt"/>
+      <TextObject Name="Text27" Left="9.45" Width="28.35" Height="18.9" Text="To" Font="Arial, 9pt"/>
+      <DataBand Name="Data1" Top="230.35" Width="718.2" Height="18.9" CanGrow="true" CanBreak="true" DataSource="Table" KeepTogether="true">
+        <TextObject Name="Text15" Left="97.5" Width="56.7" Height="18.9" CanGrow="true" Text="[Table.TransactionDate]" Format="Custom" Format.Format="dd/MM/yyyy" Font="Arial, 7pt"/>
+        <TextObject Name="Text16" Left="152.65" Width="179.55" Height="18.9" CanGrow="true" Text="[Table.Remarks]" Font="Arial, 7pt"/>
+        <TextObject Name="Text17" Left="3.45" Width="94.5" Height="18.9" Text="[Table.TransactionID]" Font="Arial, 7pt"/>
+        <TextObject Name="Text18" Left="335.2" Width="94.5" Height="18.9" Text="[Table.ReferenceNo]" HorzAlign="Center" Font="Arial, 7pt"/>
+        <TextObject Name="Text19" Left="433.15" Width="83.16" Height="18.9" Text="[Table.Debit]" Format="Number" Format.UseLocale="false" Format.DecimalDigits="2" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="1" HorzAlign="Right" WordWrap="false" Font="Arial, 7pt" Trimming="EllipsisCharacter"/>
+        <TextObject Name="Text20" Left="518.75" Width="83.16" Height="18.9" Text="[Table.Credit]" Format="Number" Format.UseLocale="false" Format.DecimalDigits="2" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" WordWrap="false" Font="Arial, 7pt" Trimming="EllipsisCharacter"/>
+        <TextObject Name="Text21" Left="599.35" Width="93.37" Height="18.9" Text="[Table.Balance]" Format="Number" Format.UseLocale="false" Format.DecimalDigits="2" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" WordWrap="false" Font="Arial, 7pt" Trimming="EllipsisCharacter"/>
+        <TextObject Name="Text22" Left="694.85" Width="20.03" Height="18.9" Text="[[Table.Balance] &gt; 0 ? &quot;Dr&quot; : &quot;Cr&quot;]" HorzAlign="Center" Font="Arial, 7pt"/>
+      </DataBand>
+      <GroupFooterBand Name="GroupFooter1" Top="253.25" Width="718.2" Height="122.85" BeforeLayoutEvent="GroupFooter1_BeforeLayout">
+        <LineObject Name="Line1" Width="716.31" Border.Width="2"/>
+        <TextObject Name="Text23" Left="433.7" Top="4.45" Width="83.16" Height="18.9" Text="[Debit]" Format="Number" Format.UseLocale="false" Format.DecimalDigits="2" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="1" HorzAlign="Right" Font="Arial, 8pt, style=Bold"/>
+        <TextObject Name="Text24" Left="518.75" Top="4.45" Width="83.16" Height="18.9" Text="[Credit]" Format="Number" Format.UseLocale="false" Format.DecimalDigits="2" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="1" HorzAlign="Right" Font="Arial, 8pt, style=Bold"/>
+        <TextObject Name="Text25" Left="236.25" Top="3.45" Width="94.5" Height="18.9" Text="Total :" HorzAlign="Right" Font="Arial, 8pt, style=Bold"/>
+        <LineObject Name="Line2" Top="28.35" Width="716.31" Border.Width="2"/>
+        <TextObject Name="Text29" Left="5.45" Top="37.8" Width="453.6" Height="37.8" Font="Arial, 8pt, style=Bold"/>
+      </GroupFooterBand>
+    </GroupHeaderBand>
+    <PageFooterBand Name="PageFooter1" Top="380.1" Width="718.2" Height="18.9">
+      <TextObject Name="Text9" Left="9.45" Width="103.95" Height="18.9" Text="Print Date &amp; Time:" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text12" Left="113.4" Width="151.2" Height="18.9" Text="[Date]" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text28" Left="614.25" Width="94.5" Height="18.9" Text="[PageN]" HorzAlign="Right" Font="Arial, 8pt, style=Bold"/>
+    </PageFooterBand>
+  </ReportPage>
+</Report>

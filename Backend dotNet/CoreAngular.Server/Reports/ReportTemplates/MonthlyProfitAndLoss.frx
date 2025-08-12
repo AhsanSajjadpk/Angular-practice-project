@@ -1,0 +1,471 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report ScriptLanguage="CSharp" ReportInfo.Created="11/26/2022 18:55:52" ReportInfo.Modified="06/28/2025 10:25:47" ReportInfo.CreatorVersion="2020.3.7.0">
+  <ScriptText>using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Windows.Forms;
+using System.Drawing;
+using System.Data;
+using FastReport;
+using FastReport.Data;
+using FastReport.Dialog;
+using FastReport.Barcode;
+using FastReport.Table;
+using FastReport.Utils;
+
+namespace FastReport
+{
+  public class ReportScript
+  {
+
+    private void Page1_StartPage(object sender, EventArgs e)
+    {
+      int len1 = 6;
+      int pos1 = 7;
+
+      if (Report.GetParameterValue(&quot;strFiscalStartMonth&quot;).ToString() == &quot;1&quot;)
+      {
+        Text81.Text = &quot;Jan&quot;;
+        Text85.Text = &quot;Feb&quot;;
+        Text86.Text = &quot;Mar&quot;;
+        Text87.Text = &quot;Apr&quot;;
+        Text88.Text = &quot;May&quot;;
+        Text89.Text = &quot;Jun&quot;;
+        Text90.Text = &quot;Jul&quot;;
+        Text91.Text = &quot;Aug&quot;;
+        Text92.Text = &quot;Sep&quot;;
+        Text93.Text = &quot;Oct&quot;;
+        Text94.Text = &quot;Nov&quot;;
+        Text95.Text = &quot;Dec&quot;;
+      }
+      else
+      {
+        Text81.Text = &quot;Jul&quot;;
+        Text85.Text = &quot;Aug&quot;;
+        Text86.Text = &quot;Sep&quot;;
+        Text87.Text = &quot;Oct&quot;;
+        Text88.Text = &quot;Nov&quot;;
+        Text89.Text = &quot;Dec&quot;;
+        Text90.Text = &quot;Jan&quot;;
+        Text91.Text = &quot;Feb&quot;;
+        Text92.Text = &quot;Mar&quot;;
+        Text93.Text = &quot;Apr&quot;;
+        Text94.Text = &quot;May&quot;;
+        Text95.Text = &quot;Jun&quot;;
+      }
+
+      string incomeGroup = Report.GetColumnValue(&quot;Table.IncomeGroup&quot;).ToString();
+      if (incomeGroup == &quot;3-EXPENSE&quot; || incomeGroup == &quot;2-OTHER&quot; || string.IsNullOrEmpty(incomeGroup))
+      {
+        GroupFooter1.Visible = false;
+      }
+
+      string companyName = Report.GetParameterValue(&quot;strCompanyName&quot;).ToString();
+      if (!string.IsNullOrEmpty(companyName) &amp;&amp; companyName.Substring(0, 5).ToUpper() == &quot;OCEAN&quot;)
+      {
+        GroupFooter1.Visible = false;
+      }
+
+      string accountLevel = Report.GetColumnValue(&quot;Table.AccountLevel&quot;).ToString();
+      switch (accountLevel)
+      {
+        case &quot;1&quot;:
+          GroupHeader2.Visible = false;
+          GroupHeader3.Visible = false;
+          GroupFooter3.Visible = false;
+          GroupHeader5.Visible = false;
+          GroupFooter5.Visible = false;
+          GroupHeader6.Visible = false;
+          GroupFooter6.Visible = false;
+          GroupHeader7.Visible = false;
+          GroupFooter7.Visible = false;
+          GroupHeader8.Visible = false;
+          GroupFooter8.Visible = false;
+          GroupHeader9.Visible = false;
+          break;
+
+        case &quot;2&quot;:
+          GroupHeader2.Visible = false;
+          GroupFooter3.Visible = false;
+          GroupHeader5.Visible = false;
+          GroupFooter5.Visible = false;
+          GroupHeader6.Visible = false;
+          GroupFooter6.Visible = false;
+          GroupHeader7.Visible = false;
+          GroupFooter7.Visible = false;
+          GroupHeader8.Visible = false;
+          GroupFooter8.Visible = false;
+          GroupHeader9.Visible = false;
+          break;
+
+        case &quot;3&quot;:
+          GroupHeader2.Visible = false;
+          GroupFooter3.Visible = false;
+          GroupFooter5.Visible = false;
+          GroupHeader6.Visible = false;
+          GroupFooter6.Visible = false;
+          GroupHeader7.Visible = false;
+          GroupFooter7.Visible = false;
+          GroupHeader8.Visible = false;
+          GroupFooter8.Visible = false;
+          GroupHeader9.Visible = false;
+          break;
+
+        case &quot;4&quot;:
+          GroupHeader2.Visible = false;
+          GroupFooter3.Visible = false;
+          GroupFooter5.Visible = false;
+          GroupFooter6.Visible = false;
+          GroupHeader7.Visible = false;
+          GroupFooter7.Visible = false;
+          GroupHeader8.Visible = false;
+          GroupFooter8.Visible = false;
+          GroupHeader9.Visible = false;
+          break;
+
+        case &quot;5&quot;:
+          GroupHeader2.Visible = false;
+          GroupFooter3.Visible = false;
+          GroupFooter5.Visible = false;
+          GroupFooter6.Visible = false;
+          GroupFooter7.Visible = false;
+          GroupHeader8.Visible = false;
+          GroupFooter8.Visible = false;
+          GroupHeader9.Visible = false;
+          break;
+
+        case &quot;6&quot;:
+          GroupHeader2.Visible = false;
+          GroupFooter3.Visible = false;
+          GroupFooter5.Visible = false;
+          GroupFooter6.Visible = false;
+          GroupFooter7.Visible = false;
+          GroupFooter8.Visible = false;
+          GroupHeader9.Visible = false;
+          break;
+
+        case &quot;7&quot;:
+          GroupHeader2.Visible = false;
+          GroupFooter3.Visible = false;
+          GroupFooter5.Visible = false;
+          GroupFooter6.Visible = false;
+          GroupFooter7.Visible = false;
+          GroupFooter8.Visible = false;
+          break;
+      }
+    }
+  }
+}
+</ScriptText>
+  <Dictionary>
+    <XmlDataConnection Name="Connection" ConnectionString="rijcmlqtUraY/JqCtSAPa6fYp5buvQZbsZLK0Y2W16sD8zpVW+X0czWtGw2YtRA7GQRooD4R3ApQszTEegFoHtRPIaM6K57wHxFfBQ5MlNUt6VOSAghywoqekALI2DY0Q3PbmWg1VON+58YCw/+UCoRjpFyrw==">
+      <TableDataSource Name="Table" DataType="System.Int32" Enabled="true" TableName="Table">
+        <Column Name="AccountLevel" DataType="System.String"/>
+        <Column Name="IncomeGroup" DataType="System.String"/>
+        <Column Name="AccountCategoryName" DataType="System.String"/>
+        <Column Name="Level1AccountCode" DataType="System.String"/>
+        <Column Name="Level1AccountName" DataType="System.String"/>
+        <Column Name="Level2AccountCode" DataType="System.String"/>
+        <Column Name="Level2AccountName" DataType="System.String"/>
+        <Column Name="Level3AccountCode" DataType="System.String"/>
+        <Column Name="Level3AccountName" DataType="System.String"/>
+        <Column Name="Level4AccountCode" DataType="System.String"/>
+        <Column Name="Level4AccountName" DataType="System.String"/>
+        <Column Name="Level5AccountCode" DataType="System.String"/>
+        <Column Name="Level5AccountName" DataType="System.String"/>
+        <Column Name="Level6AccountCode" DataType="System.String"/>
+        <Column Name="Level6AccountName" DataType="System.String"/>
+        <Column Name="AccountCode" DataType="System.String"/>
+        <Column Name="AccountName" DataType="System.String"/>
+        <Column Name="M1Amount" DataType="System.Double"/>
+        <Column Name="M2Amount" DataType="System.Double"/>
+        <Column Name="M3Amount" DataType="System.Double"/>
+        <Column Name="M4Amount" DataType="System.Double"/>
+        <Column Name="M5Amount" DataType="System.Double"/>
+        <Column Name="M6Amount" DataType="System.Double"/>
+        <Column Name="M7Amount" DataType="System.Double"/>
+        <Column Name="M8Amount" DataType="System.Double"/>
+        <Column Name="M9Amount" DataType="System.Double"/>
+        <Column Name="M10Amount" DataType="System.Double"/>
+        <Column Name="M11Amount" DataType="System.Double"/>
+        <Column Name="M12Amount" DataType="System.Double"/>
+      </TableDataSource>
+    </XmlDataConnection>
+    <Parameter Name="strCompanyName" DataType="System.String"/>
+    <Parameter Name="strReportTitle" DataType="System.String"/>
+    <Parameter Name="strCriteria1" DataType="System.String"/>
+    <Parameter Name="strCriteria2" DataType="System.String"/>
+    <Parameter Name="strCriteria3" DataType="System.String"/>
+    <Parameter Name="D1" DataType="System.String"/>
+    <Parameter Name="D2" DataType="System.String"/>
+    <Parameter Name="strFiscalStartMonth" DataType="System.String"/>
+    <Total Name="TotalM1" Expression="[Table.M1Amount]" Evaluator="Data1" PrintOn="ReportSummary1"/>
+    <Total Name="TotalM2" Expression="[Table.M2Amount]" Evaluator="Data1" PrintOn="ReportSummary1"/>
+    <Total Name="TotalM3" Expression="[Table.M3Amount]" Evaluator="Data1" PrintOn="ReportSummary1"/>
+    <Total Name="TotalM4" Expression="[Table.M4Amount]" Evaluator="Data1" PrintOn="ReportSummary1"/>
+    <Total Name="TotalM5" Expression="[Table.M5Amount]" Evaluator="Data1" PrintOn="ReportSummary1"/>
+    <Total Name="TotalM6" Expression="[Table.M6Amount]" Evaluator="Data1" PrintOn="ReportSummary1"/>
+    <Total Name="TotalM7" Expression="[Table.M7Amount]" Evaluator="Data1" PrintOn="ReportSummary1"/>
+    <Total Name="TotalM8" Expression="[Table.M8Amount]" Evaluator="Data1" PrintOn="ReportSummary1"/>
+    <Total Name="TotalM9" Expression="[Table.M9Amount]" Evaluator="Data1" PrintOn="ReportSummary1"/>
+    <Total Name="TotalM10" Expression="[Table.M10Amount]" Evaluator="Data1" PrintOn="ReportSummary1"/>
+    <Total Name="TotalM11" Expression="[Table.M11Amount]" Evaluator="Data1" PrintOn="ReportSummary1"/>
+    <Total Name="TotalM12" Expression="[Table.M12Amount]" Evaluator="Data1" PrintOn="ReportSummary1"/>
+    <Total Name="TotalL2M1" Expression="[Table.M1Amount]" Evaluator="Data1" PrintOn="GroupFooter3"/>
+    <Total Name="TotalL2M2" Expression="[Table.M2Amount]" Evaluator="Data1" PrintOn="GroupFooter3"/>
+    <Total Name="TotalL2M3" Expression="[Table.M3Amount]" Evaluator="Data1" PrintOn="GroupFooter3"/>
+    <Total Name="TotalL2M4" Expression="[Table.M4Amount]" Evaluator="Data1" PrintOn="GroupFooter3"/>
+    <Total Name="TotalL2M5" Expression="[Table.M5Amount]" Evaluator="Data1" PrintOn="GroupFooter3"/>
+    <Total Name="TotalL2M6" Expression="[Table.M6Amount]" Evaluator="Data1" PrintOn="GroupFooter3"/>
+    <Total Name="TotalL2M7" Expression="[Table.M7Amount]" Evaluator="Data1" PrintOn="GroupFooter3"/>
+    <Total Name="TotalL2M8" Expression="[Table.M8Amount]" Evaluator="Data1" PrintOn="GroupFooter3"/>
+    <Total Name="TotalL2M9" Expression="[Table.M9Amount]" Evaluator="Data1" PrintOn="GroupFooter3"/>
+    <Total Name="TotalL2M10" Expression="[Table.M10Amount]" Evaluator="Data1" PrintOn="GroupFooter3"/>
+    <Total Name="TotalL2M11" Expression="[Table.M11Amount]" Evaluator="Data1" PrintOn="GroupFooter3"/>
+    <Total Name="TotalL2M12" Expression="[Table.M12Amount]" Evaluator="Data1" PrintOn="GroupFooter3"/>
+    <Total Name="TotalL3M1" Expression="[Table.M1Amount]" Evaluator="Data1" PrintOn="GroupFooter5"/>
+    <Total Name="TotalL3M2" Expression="[Table.M2Amount]" Evaluator="Data1" PrintOn="GroupFooter5"/>
+    <Total Name="TotalL3M3" Expression="[Table.M3Amount]" Evaluator="Data1" PrintOn="GroupFooter5"/>
+    <Total Name="TotalL3M4" Expression="[Table.M4Amount]" Evaluator="Data1" PrintOn="GroupFooter5"/>
+    <Total Name="TotalL3M5" Expression="[Table.M5Amount]" Evaluator="Data1" PrintOn="GroupFooter5"/>
+    <Total Name="TotalL3M6" Expression="[Table.M6Amount]" Evaluator="Data1" PrintOn="GroupFooter5"/>
+    <Total Name="TotalL3M7" Expression="[Table.M7Amount]" Evaluator="Data1" PrintOn="GroupFooter5"/>
+    <Total Name="TotalL3M8" Expression="[Table.M8Amount]" Evaluator="Data1" PrintOn="GroupFooter5"/>
+    <Total Name="TotalL3M9" Expression="[Table.M9Amount]" Evaluator="Data1" PrintOn="GroupFooter5"/>
+    <Total Name="TotalL3M10" Expression="[Table.M10Amount]" Evaluator="Data1" PrintOn="GroupFooter5"/>
+    <Total Name="TotalL3M11" Expression="[Table.M11Amount]" Evaluator="Data1" PrintOn="GroupFooter5"/>
+    <Total Name="TotalL3M12" Expression="[Table.M12Amount]" Evaluator="Data1" PrintOn="GroupFooter5"/>
+    <Total Name="TotalAccM1" Expression="[Table.M1Amount]" Evaluator="Data1" PrintOn="GroupFooter4"/>
+    <Total Name="TotalAccM2" Expression="[Table.M2Amount]" Evaluator="Data1" PrintOn="GroupFooter4"/>
+    <Total Name="TotalAccM3" Expression="[Table.M3Amount]" Evaluator="Data1" PrintOn="GroupFooter4"/>
+    <Total Name="TotalAccM4" Expression="[Table.M4Amount]" Evaluator="Data1" PrintOn="GroupFooter4"/>
+    <Total Name="TotalAccM5" Expression="[Table.M5Amount]" Evaluator="Data1" PrintOn="GroupFooter4"/>
+    <Total Name="TotalAccM6" Expression="[Table.M6Amount]" Evaluator="Data1" PrintOn="GroupFooter4"/>
+    <Total Name="TotalAccM7" Expression="[Table.M7Amount]" Evaluator="Data1" PrintOn="GroupFooter4"/>
+    <Total Name="TotalAccM8" Expression="[Table.M8Amount]" Evaluator="Data1" PrintOn="GroupFooter4"/>
+    <Total Name="TotalAccM9" Expression="[Table.M9Amount]" Evaluator="Data1" PrintOn="GroupFooter4"/>
+    <Total Name="TotalAccM10" Expression="[Table.M10Amount]" Evaluator="Data1" PrintOn="GroupFooter4"/>
+    <Total Name="TotalAccM11" Expression="[Table.M11Amount]" Evaluator="Data1" PrintOn="GroupFooter4"/>
+    <Total Name="TotalAccM12" Expression="[Table.M12Amount]" Evaluator="Data1" PrintOn="GroupFooter4"/>
+    <Total Name="TotalIGM1" Expression="[Table.M1Amount]" Evaluator="Data1" PrintOn="GroupFooter1"/>
+    <Total Name="TotalIGM2" Expression="[Table.M2Amount]" Evaluator="Data1" PrintOn="GroupFooter1"/>
+    <Total Name="TotalIGM3" Expression="[Table.M3Amount]" Evaluator="Data1" PrintOn="GroupFooter1"/>
+    <Total Name="TotalIGM4" Expression="[Table.M4Amount]" Evaluator="Data1" PrintOn="GroupFooter1"/>
+    <Total Name="TotalIGM5" Expression="[Table.M5Amount]" Evaluator="Data1" PrintOn="GroupFooter1"/>
+    <Total Name="TotalIGM6" Expression="[Table.M6Amount]" Evaluator="Data1" PrintOn="GroupFooter1"/>
+    <Total Name="TotalIGM7" Expression="[Table.M7Amount]" Evaluator="Data1" PrintOn="GroupFooter1"/>
+    <Total Name="TotalIGM8" Expression="[Table.M8Amount]" Evaluator="Data1" PrintOn="GroupFooter1"/>
+    <Total Name="TotalIGM9" Expression="[Table.M9Amount]" Evaluator="Data1" PrintOn="GroupFooter1"/>
+    <Total Name="TotalIGM10" Expression="[Table.M10Amount]" Evaluator="Data1" PrintOn="GroupFooter1"/>
+    <Total Name="TotalIGM11" Expression="[Table.M11Amount]" Evaluator="Data1" PrintOn="GroupFooter1"/>
+    <Total Name="TotalIGM12" Expression="[Table.M12Amount]" Evaluator="Data1" PrintOn="GroupFooter1"/>
+    <Total Name="TotalL1M1" Expression="[Table.M1Amount]" Evaluator="Data1" PrintOn="GroupFooter2"/>
+    <Total Name="TotalL1M2" Expression="[Table.M2Amount]" Evaluator="Data1" PrintOn="GroupFooter2"/>
+    <Total Name="TotalL1M3" Expression="[Table.M3Amount]" Evaluator="Data1" PrintOn="GroupFooter2"/>
+    <Total Name="TotalL1M4" Expression="[Table.M4Amount]" Evaluator="Data1" PrintOn="GroupFooter2"/>
+    <Total Name="TotalL1M5" Expression="[Table.M5Amount]" Evaluator="Data1" PrintOn="GroupFooter2"/>
+    <Total Name="TotalL1M6" Expression="[Table.M6Amount]" Evaluator="Data1" PrintOn="GroupFooter2"/>
+    <Total Name="TotalL1M7" Expression="[Table.M7Amount]" Evaluator="Data1" PrintOn="GroupFooter2"/>
+    <Total Name="TotalL1M8" Expression="[Table.M8Amount]" Evaluator="Data1" PrintOn="GroupFooter2"/>
+    <Total Name="TotalL1M9" Expression="[Table.M9Amount]" Evaluator="Data1" PrintOn="GroupFooter2"/>
+    <Total Name="TotalL1M10" Expression="[Table.M10Amount]" Evaluator="Data1" PrintOn="GroupFooter2"/>
+    <Total Name="TotalL1M11" Expression="[Table.M11Amount]" Evaluator="Data1" PrintOn="GroupFooter2"/>
+    <Total Name="TotalL1M12" Expression="[Table.M12Amount]" Evaluator="Data1" PrintOn="GroupFooter2"/>
+  </Dictionary>
+  <ReportPage Name="Page1" Landscape="true" PaperWidth="297" PaperHeight="210" RawPaperSize="9" Watermark.Font="Arial, 60pt" StartPageEvent="Page1_StartPage">
+    <ReportTitleBand Name="ReportTitle1" Width="1047.06" Height="132.3">
+      <TextObject Name="Text72" Left="9.45" Width="595.35" Height="18.9" Text="[strCompanyName]" VertAlign="Center" Font="Arial, 12pt, style=Bold"/>
+      <TextObject Name="Text73" Left="9.45" Top="22.9" Width="444.15" Height="18.9" Text="[strReportTitle]" VertAlign="Center" Font="Arial, 11pt, style=Bold"/>
+      <TextObject Name="Text74" Left="9.45" Top="45.25" Width="330.75" Height="18.9" Text="Date: [strCriteria1]" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+      <TextObject Name="Text75" Left="9.45" Top="67.15" Width="330.75" Height="18.9" Text="Level: [strCriteria2]" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+      <TextObject Name="Text76" Left="9.45" Top="89.5" Width="330.75" Height="18.9" Text="Status: [strCriteria3]" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+      <TextObject Name="Text77" Left="604.8" Top="94.5" Width="94.5" Height="18.9" Visible="false" Text="[D1]" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text78" Left="604.8" Top="113.4" Width="94.5" Height="18.9" Visible="false" Text="[D2]" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text180" Left="708.75" Top="94.5" Width="132.3" Height="18.9" Text="[strFiscalStartMonth]" Font="Arial, 8pt, style=Bold"/>
+    </ReportTitleBand>
+    <PageHeaderBand Name="PageHeader1" Top="136.3" Width="1047.06" Height="37.8">
+      <LineObject Name="Line11" Left="9.45" Top="33.8" Width="1030.05" Border.Width="2"/>
+      <LineObject Name="Line12" Left="9.45" Width="1030.05" Border.Width="2"/>
+      <TextObject Name="Text79" Left="9.45" Top="3" Width="75.6" Height="28.35" Text="Account Code" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text80" Left="90.5" Top="3" Width="179.55" Height="28.35" Text="Description" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text81" Left="275.5" Top="3" Width="56.7" Height="28.35" Text="M1" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text85" Left="337.2" Top="3" Width="56.7" Height="28.35" Text="M1" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text86" Left="399.35" Top="3" Width="56.7" Height="28.35" Text="M1" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text87" Left="460.5" Top="3" Width="56.7" Height="28.35" Text="M1" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text88" Left="522.2" Top="3" Width="56.7" Height="28.35" Text="M1" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text89" Left="584.35" Top="3" Width="56.7" Height="28.35" Text="M1" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text90" Left="646.5" Top="3" Width="56.7" Height="28.35" Text="M1" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text91" Left="708.2" Top="3" Width="56.7" Height="28.35" Text="M1" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text92" Left="769.8" Top="3" Width="56.7" Height="28.35" Text="M1" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text93" Left="830.6" Top="3" Width="56.7" Height="28.35" Text="M1" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text94" Left="891.75" Top="3" Width="56.7" Height="28.35" Text="M1" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text95" Left="952.45" Top="3" Width="56.7" Height="28.35" Text="M1" HorzAlign="Center" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+    </PageHeaderBand>
+    <GroupHeaderBand Name="GroupHeader1" Top="178.1" Width="1047.06" Condition="[Table.IncomeGroup]">
+      <GroupHeaderBand Name="GroupHeader4" Top="182.1" Width="1047.06" Height="40.8" Condition="[Table.AccountCategoryName]" SortOrder="None">
+        <TextObject Name="Text42" Left="9.45" Top="2" Width="340.2" Height="18.9" Border.Lines="Bottom" Border.Color="White" Text="[Table.AccountCategoryName]" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+        <LineObject Name="Line7" Left="9.45" Width="1030.05"/>
+        <LineObject Name="Line4" Left="9.45" Top="23.9" Width="1030.05"/>
+        <GroupHeaderBand Name="GroupHeader3" Top="226.9" Width="1047.06" Height="19.36" CanGrow="true" Guides="28.35" Condition="[Table.Level1AccountCode]">
+          <TextObject Name="Text30" Left="75.6" Top="0.45" Width="192.78" Height="18.9" Border.Lines="Bottom" Border.Color="White" CanGrow="true" Text="[Table.Level1AccountName]" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+          <TextObject Name="Text48" Left="9.45" Top="0.46" Width="62.37" Height="18.9" Text="[Table.Level1AccountCode]" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+          <GroupHeaderBand Name="GroupHeader5" Top="250.26" Width="1047.06" Height="18.36" CanGrow="true" Guides="0,0,0" Condition="[Table.Level2AccountCode]">
+            <TextObject Name="Text29" Left="75.6" Top="-0.54" Width="192.78" Height="18.9" Border.Lines="Bottom" Border.Color="White" CanGrow="true" Text="[Table.Level2AccountName]" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+            <TextObject Name="Text35" Left="9.45" Top="-0.54" Width="62.37" Height="18.9" Border.Lines="Bottom" Border.Color="White" Text="[Table.Level2AccountCode]" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+            <GroupHeaderBand Name="GroupHeader6" Top="272.62" Width="1047.06" Height="19.36" CanGrow="true" Condition="[Table.Level3AccountCode]">
+              <TextObject Name="Text55" Left="75.6" Top="0.46" Width="192.78" Height="18.9" CanGrow="true" Text="[Table.Level3AccountName]" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+              <TextObject Name="Text56" Left="9.45" Top="0.46" Width="62.37" Height="18.9" Text="[Table.Level3AccountCode]" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+              <GroupHeaderBand Name="GroupHeader7" Top="295.98" Width="1047.06" Height="21.35" CanGrow="true" Condition="[Table.Level4AccountCode]">
+                <TextObject Name="Text59" Left="9.45" Top="0.46" Width="62.37" Height="18.9" Text="[Table.Level4AccountCode]" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+                <TextObject Name="Text60" Left="75.6" Top="0.46" Width="192.78" Height="18.9" CanGrow="true" Text="[Table.Level4AccountName]" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+                <GroupHeaderBand Name="GroupHeader8" Top="321.33" Width="1047.06" Height="18.9" Condition="[Table.Level5AccountCode]">
+                  <TextObject Name="Text63" Left="9.45" Width="62.37" Height="18.9" Text="[Table.Level5AccountCode]" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+                  <TextObject Name="Text64" Left="75.6" Width="192.78" Height="18.9" Text="[Table.Level5AccountName]" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+                  <GroupHeaderBand Name="GroupHeader9" Top="344.23" Width="1047.06" Height="18.9" Condition="[Table.Level6AccountCode]">
+                    <TextObject Name="Text65" Left="9.45" Width="62.37" Height="18.9" Text="[Table.Level6AccountCode]" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+                    <TextObject Name="Text66" Left="75.6" Width="192.78" Height="18.9" Text="[Table.Level6AccountName]" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+                    <GroupHeaderBand Name="GroupHeader2" Top="367.13" Width="1047.06" Height="18.9" CanGrow="true" Condition="[Table.AccountCode]">
+                      <TextObject Name="Text28" Left="75.6" Width="192.78" Height="18.9" CanGrow="true" Text="[Table.AccountName]" VertAlign="Center" Font="Arial, 7pt"/>
+                      <TextObject Name="Text34" Left="9.45" Width="62.37" Height="18.9" Border.Lines="Bottom" Border.Color="White" Text="[Table.AccountCode]" VertAlign="Center" Font="Arial, 7pt"/>
+                      <DataBand Name="Data1" Top="390.03" Width="1047.06" Height="18.9" CanShrink="true" Guides="9.45,9.45,9.45,18.9,0,0,0,9.45,9.45,9.45,9.45,9.45,9.45,9.45" DataSource="Table" KeepTogether="true">
+                        <TextObject Name="Text83" Left="9.45" Width="66.15" Height="18.9" Text="[Table.AccountCode]" VertAlign="Center" Font="Arial, 7pt"/>
+                        <TextObject Name="Text84" Left="75.6" Width="192.78" Height="18.9" Text="[Table.AccountName]" VertAlign="Center" Font="Arial, 7pt"/>
+                        <TextObject Name="Text96" Left="891.74" Width="56.7" Height="18.9" Text="[Table.M11Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" WordWrap="false" Font="Arial, 7pt" Trimming="EllipsisCharacter"/>
+                        <TextObject Name="Text97" Left="275.49" Width="56.7" Height="18.9" Text="[Table.M1Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" WordWrap="false" Font="Arial, 7pt" Trimming="EllipsisCharacter"/>
+                        <TextObject Name="Text98" Left="337.21" Width="56.7" Height="18.9" Text="[Table.M2Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" WordWrap="false" Font="Arial, 7pt" Trimming="EllipsisCharacter"/>
+                        <TextObject Name="Text99" Left="399.36" Width="56.7" Height="18.9" Text="[Table.M3Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" WordWrap="false" Font="Arial, 7pt" Trimming="EllipsisCharacter"/>
+                        <TextObject Name="Text100" Left="460.52" Width="56.7" Height="18.9" Text="[Table.M4Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" WordWrap="false" Font="Arial, 7pt" Trimming="EllipsisCharacter"/>
+                        <TextObject Name="Text101" Left="522.21" Width="56.7" Height="18.9" Text="[Table.M5Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" WordWrap="false" Font="Arial, 7pt" Trimming="EllipsisCharacter"/>
+                        <TextObject Name="Text102" Left="584.35" Width="56.7" Height="18.9" Text="[Table.M6Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" WordWrap="false" Font="Arial, 7pt" Trimming="EllipsisCharacter"/>
+                        <TextObject Name="Text103" Left="646.49" Width="56.7" Height="18.9" Text="[Table.M7Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" WordWrap="false" Font="Arial, 7pt" Trimming="EllipsisCharacter"/>
+                        <TextObject Name="Text104" Left="708.18" Width="56.7" Height="18.9" Text="[Table.M8Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" WordWrap="false" Font="Arial, 7pt" Trimming="EllipsisCharacter"/>
+                        <TextObject Name="Text105" Left="769.8" Width="56.7" Height="18.9" Text="[Table.M9Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" WordWrap="false" Font="Arial, 7pt" Trimming="EllipsisCharacter"/>
+                        <TextObject Name="Text106" Left="830.62" Width="56.7" Height="18.9" Text="[Table.M10Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" WordWrap="false" Font="Arial, 7pt" Trimming="EllipsisCharacter"/>
+                        <TextObject Name="Text107" Left="952.45" Width="56.7" Height="18.9" Text="[Table.M12Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" WordWrap="false" Font="Arial, 7pt" Trimming="EllipsisCharacter"/>
+                      </DataBand>
+                      <GroupFooterBand Name="GroupFooter2" Top="412.93" Width="1047.06" Height="21.9" Visible="false" CanGrow="true">
+                        <TextObject Name="Text13" Left="75.6" Width="192.78" Height="18.9" CanGrow="true" Text="[Table.AccountName]" VertAlign="Center" Font="Arial, 7pt"/>
+                        <TextObject Name="Text31" Left="9.45" Width="62.37" Height="18.9" Border.Lines="Bottom" Border.Color="White" Text="[Table.AccountCode]" VertAlign="Center" Font="Arial, 7pt"/>
+                        <TextObject Name="Text168" Left="275.49" Width="56.7" Height="18.9" Text="[TotalL1M1]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt"/>
+                        <TextObject Name="Text169" Left="337.21" Width="56.7" Height="18.9" Text="[TotalL1M2]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt"/>
+                        <TextObject Name="Text170" Left="399.36" Width="56.7" Height="18.9" Text="[TotalL1M3]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt"/>
+                        <TextObject Name="Text171" Left="460.52" Width="56.7" Height="18.9" Text="[TotalL1M4]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt"/>
+                        <TextObject Name="Text172" Left="522.21" Width="56.7" Height="18.9" Text="[TotalL1M5]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt"/>
+                        <TextObject Name="Text173" Left="584.35" Width="56.7" Height="18.9" Text="[TotalL1M6]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt"/>
+                        <TextObject Name="Text174" Left="646.49" Width="56.7" Height="18.9" Text="[TotalL1M7]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt"/>
+                        <TextObject Name="Text175" Left="708.18" Width="56.7" Height="18.9" Text="[TotalL1M8]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt"/>
+                        <TextObject Name="Text176" Left="769.8" Width="56.7" Height="18.9" Text="[TotalL1M9]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt"/>
+                        <TextObject Name="Text177" Left="830.62" Width="56.7" Height="18.9" Text="[TotalL1M10]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt"/>
+                        <TextObject Name="Text178" Left="891.74" Width="56.7" Height="18.9" Text="[TotalL1M11]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt"/>
+                        <TextObject Name="Text179" Left="952.45" Width="56.7" Height="18.9" Text="[TotalL1M12]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt"/>
+                      </GroupFooterBand>
+                    </GroupHeaderBand>
+                    <GroupFooterBand Name="GroupFooter9" Top="438.83" Width="1047.06" Height="9.45" Visible="false"/>
+                  </GroupHeaderBand>
+                  <GroupFooterBand Name="GroupFooter8" Top="452.28" Width="1047.06" Height="9.45" Visible="false"/>
+                </GroupHeaderBand>
+                <GroupFooterBand Name="GroupFooter7" Top="465.73" Width="1047.06" Height="18.9" CanGrow="true">
+                  <TextObject Name="Text61" Left="9.45" Width="62.37" Height="18.9" Text="[Table.Level4AccountCode]" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+                  <TextObject Name="Text62" Left="75.6" Width="189" Height="18.9" CanGrow="true" Text="[Table.Level4AccountName]" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+                </GroupFooterBand>
+              </GroupHeaderBand>
+              <GroupFooterBand Name="GroupFooter6" Top="488.63" Width="1047.06" Height="18.9" CanGrow="true">
+                <TextObject Name="Text57" Left="9.45" Width="62.37" Height="18.9" Text="[Table.Level3AccountCode]" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+                <TextObject Name="Text58" Left="75.6" Width="189" Height="18.9" CanGrow="true" Text="[Table.Level3AccountName]" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+              </GroupFooterBand>
+            </GroupHeaderBand>
+            <GroupFooterBand Name="GroupFooter5" Top="511.53" Width="1047.06" Height="18.9" CanGrow="true">
+              <TextObject Name="Text22" Left="75.6" Width="189" Height="18.9" Border.Lines="Bottom" Border.Color="White" CanGrow="true" Text="[Table.Level2AccountName]" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+              <TextObject Name="Text32" Left="9.45" Width="62.37" Height="18.9" Border.Lines="Bottom" Border.Color="White" Text="[Table.Level2AccountCode]" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+              <TextObject Name="Text132" Left="275.49" Width="56.7" Height="18.9" Text="[TotalL3M1]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+              <TextObject Name="Text133" Left="337.21" Width="56.7" Height="18.9" Text="[TotalL3M2]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+              <TextObject Name="Text134" Left="399.36" Width="56.7" Height="18.9" Text="[TotalL3M3]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+              <TextObject Name="Text135" Left="460.52" Width="56.7" Height="18.9" Text="[TotalL3M4]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+              <TextObject Name="Text136" Left="522.21" Width="56.7" Height="18.9" Text="[TotalL3M5]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+              <TextObject Name="Text137" Left="584.35" Width="56.7" Height="18.9" Text="[TotalL3M6]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+              <TextObject Name="Text138" Left="646.49" Width="56.7" Height="18.9" Text="[TotalL3M7]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+              <TextObject Name="Text139" Left="708.18" Width="56.7" Height="18.9" Text="[TotalL3M8]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+              <TextObject Name="Text140" Left="769.8" Width="56.7" Height="18.9" Text="[TotalL3M9]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+              <TextObject Name="Text141" Left="831.6" Width="56.7" Height="18.9" Text="[TotalL3M10]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+              <TextObject Name="Text142" Left="891.74" Width="56.7" Height="18.9" Text="[TotalL3M11]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+              <TextObject Name="Text143" Left="952.45" Width="56.7" Height="18.9" Text="[TotalL3M12]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+            </GroupFooterBand>
+          </GroupHeaderBand>
+          <GroupFooterBand Name="GroupFooter3" Top="534.43" Width="1047.06" Height="18.9" CanGrow="true">
+            <TextObject Name="Text27" Left="75.6" Width="189" Height="18.9" Border.Lines="Bottom" Border.Color="White" CanGrow="true" Text="[Table.Level1AccountName]" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+            <TextObject Name="Text49" Left="9.45" Width="62.37" Height="18.9" Text="[Table.Level1AccountCode]" VertAlign="Center" Font="Arial, 8pt, style=Bold"/>
+            <TextObject Name="Text120" Left="275.49" Width="56.7" Height="18.9" Text="[TotalL2M1]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+            <TextObject Name="Text121" Left="337.21" Width="56.7" Height="18.9" Text="[TotalL2M2]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+            <TextObject Name="Text122" Left="399.36" Width="56.7" Height="18.9" Text="[TotalL2M3]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+            <TextObject Name="Text123" Left="460.52" Width="56.7" Height="18.9" Text="[TotalL2M4]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+            <TextObject Name="Text124" Left="522.21" Width="56.7" Height="18.9" Text="[TotalL2M5]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+            <TextObject Name="Text125" Left="584.35" Width="56.7" Height="18.9" Text="[TotalL2M6]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+            <TextObject Name="Text126" Left="646.49" Width="56.7" Height="18.9" Text="[TotalL2M7]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+            <TextObject Name="Text127" Left="708.18" Width="56.7" Height="18.9" Text="[TotalL2M8]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+            <TextObject Name="Text128" Left="769.8" Width="56.7" Height="18.9" Text="[TotalL2M9]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+            <TextObject Name="Text129" Left="831.6" Width="56.7" Height="18.9" Text="[TotalL2M10]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+            <TextObject Name="Text130" Left="891.74" Width="56.7" Height="18.9" Text="[TotalL2M11]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+            <TextObject Name="Text131" Left="952.45" Width="56.7" Height="18.9" Text="[TotalL2M12]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" Font="Arial, 7pt, style=Bold"/>
+          </GroupFooterBand>
+        </GroupHeaderBand>
+        <GroupFooterBand Name="GroupFooter4" Top="557.33" Width="1047.06" Height="28.35">
+          <TextObject Name="Text37" Left="9.45" Top="4.45" Width="255.15" Height="18.9" Border.Lines="Bottom" Border.Color="White" Text="TOTAL : [Table.AccountCategoryName]" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+          <LineObject Name="Line5" Left="9.45" Top="0.45" Width="1030.05"/>
+          <TextObject Name="Text144" Left="275.49" Top="4.46" Width="56.7" Height="18.9" Text="[TotalAccM1]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+          <TextObject Name="Text145" Left="337.21" Top="4.46" Width="56.7" Height="18.9" Text="[TotalAccM2]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+          <TextObject Name="Text146" Left="399.36" Top="4.46" Width="56.7" Height="18.9" Text="[TotalAccM3]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+          <TextObject Name="Text147" Left="460.52" Top="4.46" Width="56.7" Height="18.9" Text="[TotalAccM4]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+          <TextObject Name="Text148" Left="522.21" Top="4.46" Width="56.7" Height="18.9" Text="[TotalAccM5]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+          <TextObject Name="Text149" Left="584.35" Top="4.46" Width="56.7" Height="18.9" Text="[TotalAccM6]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+          <TextObject Name="Text150" Left="646.49" Top="4.46" Width="56.7" Height="18.9" Text="[TotalAccM7]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+          <TextObject Name="Text151" Left="708.18" Top="4.46" Width="56.7" Height="18.9" Text="[TotalAccM8]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+          <TextObject Name="Text152" Left="769.8" Top="4.46" Width="56.7" Height="18.9" Text="[TotalAccM9]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+          <TextObject Name="Text153" Left="831.6" Top="4.46" Width="56.7" Height="18.9" Text="[TotalAccM10]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+          <TextObject Name="Text154" Left="891.74" Top="4.46" Width="56.7" Height="18.9" Text="[TotalAccM11]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+          <TextObject Name="Text155" Left="952.45" Top="4.46" Width="56.7" Height="18.9" Text="[TotalAccM12]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+        </GroupFooterBand>
+      </GroupHeaderBand>
+      <GroupFooterBand Name="GroupFooter1" Top="589.68" Width="1047.06" Height="28.8" BeforePrintEvent="GroupFooter1_BeforePrint">
+        <TextObject Name="Text43" Left="9.45" Top="5.45" Width="255.15" Height="18.9" Border.Lines="Bottom" Border.Color="White" Text="if([Table.IncomeGroup] = &quot;1-GROSS PROFIT&quot;){&#13;&#10;&quot;GROSS PROFIT&quot;&#13;&#10;}&#13;&#10;else {&#13;&#10;[Table.IncomeGroup]&#13;&#10;}" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+        <LineObject Name="Line1" Left="9.45" Top="28.8" Width="1030.05"/>
+        <LineObject Name="Line2" Left="9.45" Top="0.45" Width="1030.05"/>
+        <TextObject Name="Text156" Left="275.49" Top="5.44" Width="56.7" Height="18.9" Text="[TotalIGM1]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+        <TextObject Name="Text157" Left="337.21" Top="5.44" Width="56.7" Height="18.9" Text="[TotalIGM2]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+        <TextObject Name="Text158" Left="399.36" Top="5.44" Width="56.7" Height="18.9" Text="[TotalIGM3]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+        <TextObject Name="Text159" Left="460.52" Top="5.44" Width="56.7" Height="18.9" Text="[TotalIGM4]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+        <TextObject Name="Text160" Left="522.21" Top="5.44" Width="56.7" Height="18.9" Text="[TotalIGM5]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+        <TextObject Name="Text161" Left="584.35" Top="5.44" Width="56.7" Height="18.9" Text="[TotalIGM6]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+        <TextObject Name="Text162" Left="646.49" Top="5.44" Width="56.7" Height="18.9" Text="[TotalIGM7]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+        <TextObject Name="Text163" Left="708.18" Top="5.44" Width="56.7" Height="18.9" Text="[TotalIGM8]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+        <TextObject Name="Text164" Left="769.8" Top="5.44" Width="56.7" Height="18.9" Text="[TotalIGM9]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+        <TextObject Name="Text165" Left="831.6" Top="5.44" Width="56.7" Height="18.9" Text="[TotalIGM10]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+        <TextObject Name="Text166" Left="891.74" Top="5.44" Width="56.7" Height="18.9" Text="[TotalIGM11]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+        <TextObject Name="Text167" Left="952.45" Top="5.44" Width="56.7" Height="18.9" Text="[TotalIGM12]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+      </GroupFooterBand>
+    </GroupHeaderBand>
+    <ReportSummaryBand Name="ReportSummary1" Top="622.48" Width="1047.06" Height="28.35">
+      <TextObject Name="Text54" Left="9.45" Top="4" Width="255.15" Height="18.9" Text="NET PROFIT" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+      <LineObject Name="Line8" Left="9.45" Top="27.35" Width="1030.05"/>
+      <LineObject Name="Line9" Left="9.45" Width="1030.05"/>
+      <TextObject Name="Text108" Left="275.49" Top="4.01" Width="56.7" Height="18.9" Text="[TotalM1]" HideZeros="true" NullValue="s" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+      <TextObject Name="Text109" Left="337.21" Top="4.01" Width="56.7" Height="18.9" Text="[TotalM2]" HideZeros="true" NullValue="s" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+      <TextObject Name="Text110" Left="399.36" Top="4.01" Width="56.7" Height="18.9" Text="[TotalM3]" HideZeros="true" NullValue="s" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+      <TextObject Name="Text111" Left="460.52" Top="4.01" Width="56.7" Height="18.9" Text="[TotalM4]" HideZeros="true" NullValue="s" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+      <TextObject Name="Text112" Left="522.21" Top="4.01" Width="56.7" Height="18.9" Text="[TotalM5]" HideZeros="true" NullValue="s" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+      <TextObject Name="Text113" Left="584.35" Top="4.01" Width="56.7" Height="18.9" Text="[TotalM6]" HideZeros="true" NullValue="s" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+      <TextObject Name="Text114" Left="646.49" Top="4.01" Width="56.7" Height="18.9" Text="[TotalM7]" HideZeros="true" NullValue="s" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+      <TextObject Name="Text115" Left="708.18" Top="4.01" Width="56.7" Height="18.9" Text="[TotalM8]" HideZeros="true" NullValue="s" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+      <TextObject Name="Text116" Left="769.8" Top="4.01" Width="56.7" Height="18.9" Text="[TotalM9]" HideZeros="true" NullValue="s" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+      <TextObject Name="Text117" Left="831.6" Top="4.01" Width="56.7" Height="18.9" Text="[TotalM10]" HideZeros="true" NullValue="s" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+      <TextObject Name="Text118" Left="891.74" Top="4.01" Width="56.7" Height="18.9" Text="[TotalM11]" HideZeros="true" NullValue="s" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+      <TextObject Name="Text119" Left="952.45" Top="4.01" Width="56.7" Height="18.9" Text="[TotalM12]" HideZeros="true" NullValue="s" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 7pt, style=Bold"/>
+    </ReportSummaryBand>
+    <PageFooterBand Name="PageFooter1" Top="654.83" Width="1047.06" Height="37.8">
+      <TextObject Name="Text9" Left="9.45" Top="18.9" Width="103.95" Height="18.9" Text="Print Date &amp; Time:" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text10" Left="916.65" Top="18.45" Width="66.15" Height="18.9" Text="Page No. :" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text12" Left="113.4" Top="18.9" Width="151.2" Height="18.9" Text="[Date]" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text11" Left="982.8" Top="18.45" Width="56.7" Height="18.9" Text="[Page#]" HorzAlign="Right" Font="Arial, 8pt, style=Bold"/>
+    </PageFooterBand>
+  </ReportPage>
+</Report>

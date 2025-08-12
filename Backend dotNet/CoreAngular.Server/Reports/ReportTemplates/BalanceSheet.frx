@@ -1,0 +1,324 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report ScriptLanguage="CSharp" StartReportEvent="_StartReport" ReportInfo.Created="12/04/2022 14:56:45" ReportInfo.Modified="06/28/2025 10:17:33" ReportInfo.CreatorVersion="2020.3.7.0">
+  <ScriptText>using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Windows.Forms;
+using System.Drawing;
+using System.Data;
+using FastReport;
+using FastReport.Data;
+using FastReport.Dialog;
+using FastReport.Barcode;
+using FastReport.Table;
+using FastReport.Utils;
+
+namespace FastReport
+{
+  public class ReportScript
+  {
+    private void _StartReport(object sender, EventArgs e)
+    {
+      GroupHeader1.Visible = false;
+      GroupFooter1.Visible = false;
+
+      string criteria2 = Report.GetParameterValue(&quot;strCriteria2&quot;).ToString();
+
+      if (criteria2 == &quot;1&quot;)
+      {
+        Child1.Visible = false;
+        Child2.Visible = false;
+        Child3.Visible = false;
+        Child4.Visible = false;
+        Child5.Visible = false;
+        Child6.Visible = false;
+        GroupHeader3.Visible = false;
+        GroupFooter3.Visible = false;
+        GroupHeader4.Visible = false;
+        GroupFooter4.Visible = false;
+        GroupHeader5.Visible = false;
+        GroupFooter5.Visible = false;
+        GroupHeader6.Visible = false;
+        GroupFooter6.Visible = false;
+        GroupHeader7.Visible = false;
+        GroupFooter7.Visible = false;
+        GroupHeader8.Visible = false;
+        GroupFooter8.Visible = false;
+      }
+      else if (criteria2 == &quot;2&quot;)
+      {
+        Child2.Visible = false;
+        Child3.Visible = false;
+        Child4.Visible = false;
+        Child5.Visible = false;
+        Child6.Visible = false;
+        GroupFooter2.Visible = false;
+        GroupHeader3.Visible = false;
+        GroupHeader4.Visible = false;
+        GroupFooter4.Visible = false;
+        GroupHeader5.Visible = false;
+        GroupFooter5.Visible = false;
+        GroupHeader6.Visible = false;
+        GroupFooter6.Visible = false;
+        GroupHeader7.Visible = false;
+        GroupFooter7.Visible = false;
+        GroupHeader8.Visible = false;
+        GroupFooter8.Visible = false;
+      }
+      else if (criteria2 == &quot;3&quot;)
+      {
+        Child3.Visible = false;
+        Child4.Visible = false;
+        Child5.Visible = false;
+        Child6.Visible = false;
+        GroupFooter2.Visible = false;
+        GroupFooter3.Visible = false;
+        GroupHeader4.Visible = false;
+        GroupHeader5.Visible = false;
+        GroupFooter5.Visible = false;
+        GroupHeader6.Visible = false;
+        GroupFooter6.Visible = false;
+        GroupHeader7.Visible = false;
+        GroupFooter7.Visible = false;
+        GroupHeader8.Visible = false;
+        GroupFooter8.Visible = false;
+      }
+      else if (criteria2 == &quot;4&quot;)
+      {
+        Child4.Visible = false;
+        Child5.Visible = false;
+        Child6.Visible = false;
+        GroupFooter2.Visible = false;
+        GroupFooter3.Visible = false;
+        GroupFooter4.Visible = false;
+        GroupHeader5.Visible = false;
+        GroupHeader6.Visible = false;
+        GroupFooter6.Visible = false;
+        GroupHeader7.Visible = false;
+        GroupFooter7.Visible = false;
+        GroupHeader8.Visible = false;
+        GroupFooter8.Visible = false;
+      }
+      else if (criteria2 == &quot;5&quot;)
+      {
+        Child5.Visible = false;
+        Child6.Visible = false;
+        GroupFooter2.Visible = false;
+        GroupFooter3.Visible = false;
+        GroupFooter4.Visible = false;
+        GroupFooter5.Visible = false;
+        GroupHeader6.Visible = false;
+        GroupHeader7.Visible = false;
+        GroupFooter7.Visible = false;
+        GroupHeader8.Visible = false;
+        GroupFooter8.Visible = false;
+      }
+      else if (criteria2 == &quot;6&quot;)
+      {
+        Child6.Visible = false;
+        GroupFooter2.Visible = false;
+        GroupFooter3.Visible = false;
+        GroupFooter4.Visible = false;
+        GroupFooter5.Visible = false;
+        GroupFooter6.Visible = false;
+        GroupHeader7.Visible = false;
+        GroupHeader8.Visible = false;
+        GroupFooter8.Visible = false;
+      }
+      else if (criteria2 == &quot;7&quot;)
+      {
+        GroupFooter2.Visible = false;
+        GroupFooter3.Visible = false;
+        GroupFooter4.Visible = false;
+        GroupFooter5.Visible = false;
+        GroupFooter6.Visible = false;
+        GroupFooter7.Visible = false;
+        GroupHeader8.Visible = false;
+      }
+    }
+  }
+}
+</ScriptText>
+  <Dictionary>
+    <XmlDataConnection Name="Connection" ConnectionString="rijcmlqtUraY/JqCtSAPa6fYp5bug8axfcFcLiU0CSQ9WBQ6//riFZ09RLiuY8AfSH6ttYTI/zWFF+FtIReWT7rsPhpkHS8XXU3PiS0w7oOsT5k/O8=">
+      <TableDataSource Name="Table" DataType="System.Int32" Enabled="true" TableName="Table">
+        <Column Name="AccountCategoryName" DataType="System.String"/>
+        <Column Name="Level1Account" DataType="System.String"/>
+        <Column Name="Level2Account" DataType="System.String"/>
+        <Column Name="Level3Account" DataType="System.String"/>
+        <Column Name="Level4Account" DataType="System.String"/>
+        <Column Name="Level5Account" DataType="System.String"/>
+        <Column Name="Level6Account" DataType="System.String"/>
+        <Column Name="Level7Account" DataType="System.String"/>
+        <Column Name="Amount " DataType="System.Double"/>
+        <Column Name="PrvYearAmount " DataType="System.Double"/>
+      </TableDataSource>
+    </XmlDataConnection>
+    <Parameter Name="strCompanyName" DataType="System.String"/>
+    <Parameter Name="strReportTitle" DataType="System.String"/>
+    <Parameter Name="strCriteria1" DataType="System.String"/>
+    <Parameter Name="strCriteria2" DataType="System.String"/>
+    <Total Name="TotalL1Amount" Expression="[Table.Amount ]" Evaluator="Data1" PrintOn="GroupFooter2"/>
+    <Total Name="TotalL1PAmount" Expression="[Table.PrvYearAmount ]" Evaluator="Data1" PrintOn="GroupFooter2"/>
+    <Total Name="TotalL2Amount" Expression="[Table.Amount ]" Evaluator="Data1" PrintOn="GroupFooter3"/>
+    <Total Name="TotalL2PAmount" Expression="[Table.PrvYearAmount ]" Evaluator="Data1" PrintOn="GroupFooter3"/>
+    <Total Name="TotalC1Amount" Expression="[Table.Amount ]" Evaluator="Data1" PrintOn="Child1"/>
+    <Total Name="TotalC1PAmount" Expression="[Table.PrvYearAmount ]" Evaluator="Data1" PrintOn="Child1"/>
+    <Total Name="TotalC2Amount" Expression="[Table.Amount ]" Evaluator="Data1" PrintOn="Child2"/>
+    <Total Name="TotalC2PAmount" Expression="[Table.PrvYearAmount ]" Evaluator="Data1" PrintOn="Child2"/>
+    <Total Name="TotalL3Amount" Expression="[Table.Amount ]" Evaluator="Data1" PrintOn="GroupFooter4"/>
+    <Total Name="TotalL3PAmount" Expression="[Table.PrvYearAmount ]" Evaluator="Data1" PrintOn="GroupFooter4"/>
+    <Total Name="TotalC3Amount" Expression="[Table.Amount ]" Evaluator="Data1" PrintOn="Child3"/>
+    <Total Name="TotalC3PAmount" Expression="[Table.PrvYearAmount ]" Evaluator="Data1" PrintOn="Child3"/>
+    <Total Name="TotalL4Amount" Expression="[Table.Amount ]" Evaluator="Data1" PrintOn="GroupFooter5"/>
+    <Total Name="TotalL4PAmount" Expression="[Table.PrvYearAmount ]" Evaluator="Data1" PrintOn="GroupFooter5"/>
+    <Total Name="TotalC4Amount" Expression="[Table.Amount ]" Evaluator="Data1" PrintOn="Child4"/>
+    <Total Name="TotalC4PAmount" Expression="[Table.PrvYearAmount ]" Evaluator="Data1" PrintOn="GroupFooter5"/>
+    <Total Name="TotalL5Amount" Expression="[Table.Amount ]" Evaluator="Data1" PrintOn="GroupFooter6"/>
+    <Total Name="TotalL5PAmount" Expression="[Table.PrvYearAmount ]" Evaluator="Data1" PrintOn="GroupFooter6"/>
+    <Total Name="TotalC5Amount" Expression="[Table.Amount ]" Evaluator="Data1" PrintOn="GroupFooter6"/>
+    <Total Name="TotalC5PAmount" Expression="[Table.PrvYearAmount ]" Evaluator="Data1" PrintOn="GroupFooter6"/>
+    <Total Name="TotalL6Amount" Expression="[Table.Amount ]" Evaluator="Data1" PrintOn="GroupFooter7"/>
+    <Total Name="TotalL6PAmount" Expression="[Table.PrvYearAmount ]" Evaluator="Data1" PrintOn="GroupFooter7"/>
+    <Total Name="TotalC6Amount" Expression="[Table.Amount ]" Evaluator="Data1" PrintOn="GroupFooter7"/>
+    <Total Name="TotalCrPAmount" Expression="[Table.PrvYearAmount ]" Evaluator="Data1" PrintOn="GroupFooter7"/>
+    <Total Name="TotalL7Amount" Expression="[Table.Amount ]" Evaluator="Data1" PrintOn="GroupFooter8"/>
+    <Total Name="TotalL7PAmount" Expression="[Table.PrvYearAmount ]" Evaluator="Data1" PrintOn="GroupFooter8"/>
+    <Total Name="TotalAmount" Expression="[Table.Amount ]" Evaluator="Data1" PrintOn="ReportSummary1"/>
+    <Total Name="TotalPAmount" Expression="[Table.PrvYearAmount ]" Evaluator="Data1" PrintOn="ReportSummary1"/>
+  </Dictionary>
+  <ReportPage Name="Page1" Watermark.Font="Arial, 60pt" FinishPageEvent="Page1_FinishPage">
+    <ReportTitleBand Name="ReportTitle1" Width="718.2" Height="103.95">
+      <TextObject Name="Text8" Left="2" Top="1" Width="387.45" Height="18.9" Text="[strCompanyName]" VertAlign="Center" Font="Arial, 12pt, style=Bold"/>
+      <TextObject Name="Text9" Left="2" Top="22.9" Width="387.45" Height="18.9" CanGrow="true" Text="[strReportTitle]" AutoWidth="true" Font="Arial, 11pt, style=Bold"/>
+      <TextObject Name="Text10" Left="2" Top="45.25" Width="387.45" Height="18.9" Text="As on [strCriteria1]" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+      <TextObject Name="Text11" Left="2" Top="67.15" Width="387.45" Height="18.9" Text="Level [strCriteria2]" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+    </ReportTitleBand>
+    <PageHeaderBand Name="PageHeader1" Top="107.95" Width="718.2" Height="28.35">
+      <LineObject Name="Line13" Width="716.31" Border.Width="2"/>
+      <LineObject Name="Line14" Top="28.35" Width="716.31" Border.Width="2"/>
+      <TextObject Name="Text88" Left="519.75" Top="4" Width="103.95" Height="18.9" Text="Current Year" HorzAlign="Center" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+    </PageHeaderBand>
+    <GroupHeaderBand Name="GroupHeader1" Top="140.3" Width="718.2" Height="30.8" Condition="[Table.AccountCategoryName]">
+      <TextObject Name="Text1" Top="2.45" Width="189" Height="18.9" Text="[Table.AccountCategoryName]" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+      <GroupHeaderBand Name="GroupHeader2" Top="175.1" Width="718.2" Height="23.81" BeforePrintEvent="GroupHeader2_BeforePrint" Condition="[Table.Level1Account]">
+        <TextObject Name="Text3" Width="472.5" Height="18.9" Text="[[Table.Level1Account]]" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+        <LineObject Name="Line4" Top="22.35" Width="716.31"/>
+        <GroupHeaderBand Name="GroupHeader3" Top="202.91" Width="718.2" Height="23.81" Condition="[Table.Level2Account]">
+          <TextObject Name="Text2" Left="9.45" Width="463.05" Height="18.9" Text="[[Table.Level2Account]]" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+          <LineObject Name="Line17" Top="21.35" Width="716.31"/>
+          <GroupHeaderBand Name="GroupHeader4" Top="230.72" Width="718.2" Height="23.81" Condition="[Table.Level3Account]">
+            <TextObject Name="Text4" Left="18.9" Width="453.6" Height="18.9" Text="[[Table.Level3Account]]" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+            <LineObject Name="Line18" Top="21.9" Width="716.31"/>
+            <GroupHeaderBand Name="GroupHeader5" Top="258.53" Width="718.2" Height="23.81" Condition="[Table.Level4Account]">
+              <TextObject Name="Text16" Left="28.35" Width="444.15" Height="18.9" Text="[[Table.Level4Account]]" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+              <LineObject Name="Line19" Top="21.9" Width="716.31"/>
+              <GroupHeaderBand Name="GroupHeader6" Top="286.34" Width="718.2" Height="23.81" Condition="[Table.Level5Account]">
+                <TextObject Name="Text17" Left="37.8" Width="434.7" Height="18.9" Text="[[Table.Level5Account]]" Font="Arial, 9pt, style=Bold"/>
+                <LineObject Name="Line20" Top="21.9" Width="716.31"/>
+                <GroupHeaderBand Name="GroupHeader7" Top="314.15" Width="718.2" Height="23.81" Condition="[Table.Level6Account]">
+                  <TextObject Name="Text20" Left="47.25" Width="425.25" Height="18.9" Text="[[Table.Level6Account]]" Font="Arial, 9pt, style=Bold"/>
+                  <LineObject Name="Line21" Top="22.9" Width="716.31"/>
+                  <GroupHeaderBand Name="GroupHeader8" Top="341.96" Width="718.2" Height="23.81" Condition="[Table.Level7Account]">
+                    <TextObject Name="Text26" Left="56.7" Width="415.8" Height="18.9" Text="[[Table.Level7Account]]" Font="Arial, 9pt, style=Bold"/>
+                    <LineObject Name="Line22" Top="21.9" Width="716.31"/>
+                    <DataBand Name="Data1" Top="369.77" Width="718.2" Height="18.9" CanShrink="true" DataSource="Table">
+                      <TableObject Name="Table1" Left="9.45" Width="699.3" Height="18.9" Visible="false">
+                        <TableColumn Name="Column1" Width="415.8"/>
+                        <TableColumn Name="Column2" Width="141.75"/>
+                        <TableColumn Name="Column3" Width="141.75"/>
+                        <TableRow Name="Row1">
+                          <TableCell Name="Cell1" Font="Arial, 10pt"/>
+                          <TableCell Name="Cell2" Text="[Table.Amount ]" HorzAlign="Right" Font="Arial, 8pt"/>
+                          <TableCell Name="Cell3" HorzAlign="Right" Font="Arial, 8pt"/>
+                        </TableRow>
+                      </TableObject>
+                    </DataBand>
+                    <GroupFooterBand Name="GroupFooter8" Top="392.67" Width="718.2" Height="23.81">
+                      <TextObject Name="Text116" Left="56.7" Width="415.8" Height="18.9" Text="[Table.Level7Account]" VertAlign="Center" Font="Arial, 8pt"/>
+                      <TextObject Name="Text117" Left="491.4" Width="103.95" Height="18.9" Text="[TotalL7Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 8pt"/>
+                      <LineObject Name="Line34" Top="21.9" Width="716.31"/>
+                    </GroupFooterBand>
+                  </GroupHeaderBand>
+                  <GroupFooterBand Name="GroupFooter7" Top="420.48" Width="718.2" Height="23.81">
+                    <TextObject Name="Text110" Left="47.25" Width="425.25" Height="18.9" Text="[Table.Level6Account]" VertAlign="Center" Font="Arial, 8pt"/>
+                    <TextObject Name="Text112" Left="491.4" Width="103.95" Height="18.9" Text="[TotalL6Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 8pt"/>
+                    <LineObject Name="Line33" Top="21.9" Width="716.31"/>
+                    <ChildBand Name="Child6" Top="448.29" Width="718.2" Height="23.81">
+                      <TextObject Name="Text111" Left="47.25" Width="425.25" Height="18.9" Text="TOTAL [Table.Level6Account]" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+                      <TextObject Name="Text114" Left="491.4" Width="103.95" Height="18.9" Text="[TotalC6Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+                      <LineObject Name="Line23" Top="22.9" Width="716.31"/>
+                    </ChildBand>
+                  </GroupFooterBand>
+                </GroupHeaderBand>
+                <GroupFooterBand Name="GroupFooter6" Top="476.1" Width="718.2" Height="23.81">
+                  <TextObject Name="Text104" Left="37.8" Width="434.7" Height="18.9" Text="[Table.Level5Account]" VertAlign="Center" Font="Arial, 8pt"/>
+                  <TextObject Name="Text106" Left="491.4" Width="103.95" Height="18.9" Text="[TotalL5Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 8pt"/>
+                  <LineObject Name="Line32" Top="21.9" Width="716.31"/>
+                  <ChildBand Name="Child5" Top="503.91" Width="718.2" Height="23.81">
+                    <TextObject Name="Text105" Left="37.8" Width="434.7" Height="18.9" Text="TOTAL [Table.Level5Account]" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+                    <TextObject Name="Text108" Left="491.4" Width="103.95" Height="18.9" Text="[TotalC5Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+                    <LineObject Name="Line24" Top="22.9" Width="716.31"/>
+                  </ChildBand>
+                </GroupFooterBand>
+              </GroupHeaderBand>
+              <GroupFooterBand Name="GroupFooter5" Top="531.72" Width="718.2" Height="23.81">
+                <TextObject Name="Text98" Left="28.35" Width="444.15" Height="18.9" Text="[Table.Level4Account]" VertAlign="Center" Font="Arial, 8pt"/>
+                <TextObject Name="Text100" Left="491.4" Width="103.95" Height="18.9" Text="[TotalL4Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 8pt"/>
+                <LineObject Name="Line31" Top="21.9" Width="716.31"/>
+                <ChildBand Name="Child4" Top="559.53" Width="718.2" Height="23.81">
+                  <TextObject Name="Text99" Left="28.35" Width="444.15" Height="18.9" Text="TOTAL [Table.Level4Account]" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+                  <TextObject Name="Text102" Left="491.4" Width="103.95" Height="18.9" Text="[TotalC4Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+                  <LineObject Name="Line25" Top="22.9" Width="716.31"/>
+                </ChildBand>
+              </GroupFooterBand>
+            </GroupHeaderBand>
+            <GroupFooterBand Name="GroupFooter4" Top="587.34" Width="718.2" Height="23.81" CanGrow="true">
+              <TextObject Name="Text92" Left="18.9" Width="453.6" Height="18.9" Text="[Table.Level3Account]" VertAlign="Center" Font="Arial, 8pt"/>
+              <TextObject Name="Text94" Left="491.4" Width="103.95" Height="18.9" Text="[TotalL3Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 8pt"/>
+              <LineObject Name="Line30" Top="21.9" Width="716.31"/>
+              <ChildBand Name="Child3" Top="615.15" Width="718.2" Height="23.81" CanGrow="true">
+                <TextObject Name="Text93" Left="18.9" Width="453.6" Height="18.9" Text="TOTAL [Table.Level3Account]" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+                <TextObject Name="Text96" Left="491.4" Width="103.95" Height="18.9" Text="[TotalC3Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+                <LineObject Name="Line26" Top="22.9" Width="716.31"/>
+              </ChildBand>
+            </GroupFooterBand>
+          </GroupHeaderBand>
+          <GroupFooterBand Name="GroupFooter3" Top="642.96" Width="718.2" Height="23.81">
+            <TextObject Name="Text19" Left="9.45" Width="463.05" Height="18.9" Text="[Table.Level2Account]" VertAlign="Center" Font="Arial, 8pt"/>
+            <TextObject Name="Text22" Left="491.4" Width="103.95" Height="18.9" Text="[TotalL2Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 8pt"/>
+            <LineObject Name="Line29" Top="22.9" Width="716.31"/>
+            <ChildBand Name="Child2" Top="670.77" Width="718.2" Height="23.81">
+              <TextObject Name="Text23" Left="9.45" Width="463.05" Height="18.9" Text="TOTAL [Table.Level2Account]" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+              <TextObject Name="Text90" Left="491.4" Width="103.95" Height="18.9" Text="[TotalC2Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+              <LineObject Name="Line27" Top="21.9" Width="716.31"/>
+            </ChildBand>
+          </GroupFooterBand>
+        </GroupHeaderBand>
+        <GroupFooterBand Name="GroupFooter2" Top="698.58" Width="718.2" Height="23.81">
+          <TextObject Name="Text5" Width="472.5" Height="18.9" Text="[[Table.Level1Account]]" Font="Arial, 8pt"/>
+          <TextObject Name="Text6" Left="491.4" Width="103.95" Height="18.9" Text="[TotalL1Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 8pt"/>
+          <LineObject Name="Line28" Top="21.9" Width="716.31"/>
+          <ChildBand Name="Child1" Top="726.39" Width="718.2" Height="23.81">
+            <TextObject Name="Text24" Left="491.4" Width="103.95" Height="18.9" Text="[TotalC1Amount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+            <LineObject Name="Line15" Top="23.35" Width="716.31"/>
+            <TextObject Name="Text18" Width="472.5" Height="18.9" Text="TOTAL [Table.Level1Account]" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+          </ChildBand>
+        </GroupFooterBand>
+      </GroupHeaderBand>
+      <GroupFooterBand Name="GroupFooter1" Top="754.2" Width="718.2"/>
+    </GroupHeaderBand>
+    <ReportSummaryBand Name="ReportSummary1" Top="758.2" Width="718.2" Height="23.81">
+      <TextObject Name="Text120" Left="491.4" Width="103.95" Height="18.9" Text="[TotalAmount]" HideZeros="true" Format="Number" Format.UseLocale="false" Format.DecimalDigits="0" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="0" HorzAlign="Right" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+      <LineObject Name="Line35" Top="22.9" Width="716.31"/>
+      <TextObject Name="Text119" Width="472.5" Height="18.9" Text="TOTAL LIABILITIES  &amp; EQUITY" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+    </ReportSummaryBand>
+    <PageFooterBand Name="PageFooter1" Top="786.01" Width="718.2" Height="56.7">
+      <TextObject Name="Text13" Top="37.8" Width="103.95" Height="18.9" Text="Print Date &amp; Time:" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text14" Left="590.9" Top="37.8" Width="66.15" Height="18.9" Text="Page No. :" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text12" Left="103.95" Top="37.8" Width="151.2" Height="18.9" Text="[Date]" Font="Arial, 8pt, style=Bold"/>
+      <TextObject Name="Text15" Left="659.05" Top="37.8" Width="56.7" Height="18.9" Text="[Page#]" HorzAlign="Right" Font="Arial, 8pt, style=Bold"/>
+    </PageFooterBand>
+  </ReportPage>
+</Report>

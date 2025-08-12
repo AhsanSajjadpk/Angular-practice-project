@@ -1,0 +1,139 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report ScriptLanguage="CSharp" ReportInfo.Created="10/02/2021 20:59:48" ReportInfo.Modified="07/08/2025 18:04:54" ReportInfo.CreatorVersion="2020.3.7.0">
+  <Dictionary>
+    <XmlDataConnection Name="Connection" ConnectionString="rijcmlqtUraY/JqCtSAPa6fYp5buoQpuhSOkhTSMAOia7Ikja5/7xA0iOIhNylcwBInjHwvMsOsLJ+sQChnEpewP0CfMPe+kGTxeRMs6LHAhdyg4Xc=">
+      <TableDataSource Name="Table" DataType="System.Int32" Enabled="true" TableName="Table">
+        <Column Name="VoucherID" DataType="System.String"/>
+        <Column Name="VoucherName" DataType="System.String"/>
+        <Column Name="BranchName" DataType="System.String"/>
+        <Column Name="Remarks" DataType="System.String"/>
+        <Column Name="VoucherDate" DataType="System.DateTime"/>
+        <Column Name="TranDtlID" DataType="System.Int64"/>
+        <Column Name="Narration" DataType="System.String"/>
+        <Column Name="AccountCode" DataType="System.String"/>
+        <Column Name="AccountName" DataType="System.String"/>
+        <Column Name="Debit" DataType="System.Double"/>
+        <Column Name="Credit" DataType="System.Double"/>
+        <Column Name="VoucherTypeName" DataType="System.String"/>
+        <Column Name="VoucherTypeID" DataType="System.Int64"/>
+        <Column Name="ChequeNo" DataType="System.String"/>
+        <Column Name="ChequeDate" DataType="System.DateTime"/>
+        <Column Name="CostCenterCode" DataType="System.String"/>
+        <Column Name="CostCenterName" DataType="System.String"/>
+        <Column Name="ReferenceNo" DataType="System.String"/>
+        <Column Name="UserName" DataType="System.String"/>
+        <Column Name="ProjectName" DataType="System.String"/>
+      </TableDataSource>
+      <TableDataSource Name="CompanyLogo" DataType="System.Int32" Enabled="true" TableName="CompanyLogo">
+        <Column Name="CompanyLogo" DataType="System.Byte[]" BindableControl="Picture"/>
+        <Column Name="BranchName" DataType="System.String"/>
+      </TableDataSource>
+    </XmlDataConnection>
+    <Parameter Name="VoucherFooter1" DataType="System.String"/>
+    <Parameter Name="VoucherFooter2" DataType="System.String"/>
+    <Parameter Name="VoucherFooter3" DataType="System.String"/>
+    <Parameter Name="VoucherFooter4" DataType="System.String"/>
+    <Parameter Name="strUserID" DataType="System.String"/>
+    <Total Name="TotalDebit" Expression="[Table.Debit]" Evaluator="Data1" PrintOn="PageFooter1" ResetOnReprint="true"/>
+    <Total Name="TotalCredit" Expression="[Table.Credit]" Evaluator="Data1" PrintOn="PageFooter1" ResetOnReprint="true"/>
+  </Dictionary>
+  <ReportPage Name="Page1" PaperHeight="148.5" RawPaperSize="11" TopMargin="2.5" BottomMargin="5" Watermark.Font="Arial, 60pt">
+    <PageHeaderBand Name="PageHeader1" Width="718.2" Height="75.6">
+      <TextObject Name="Text1" Left="415.8" Top="9.45" Width="292.95" Height="28.35" Text="[Table.VoucherName]" HorzAlign="Right" Font="Arial, 14pt, style=Bold"/>
+      <TextObject Name="Text2" Left="415.8" Top="42.25" Width="292.95" Height="18.9" Text="[Table.BranchName]" HorzAlign="Right" Font="Arial, 10pt, style=Bold"/>
+      <PictureObject Name="Picture1" Left="9.45" Width="311.85" Height="75.6" DataColumn="CompanyLogo.CompanyLogo" ImageAlign="Top_Left"/>
+    </PageHeaderBand>
+    <GroupHeaderBand Name="GroupHeader1" Top="79.6" Width="718.2" Height="107.73" CanGrow="true" StartNewPage="true" Condition="[Table.VoucherID]">
+      <TableObject Name="Table2" Left="9.45" Top="9.45" Width="311.81" Height="37.8">
+        <TableColumn Name="Column1" Width="103.91"/>
+        <TableColumn Name="Column2" Width="207.9"/>
+        <TableRow Name="Row1">
+          <TableCell Name="Cell1" Border.Lines="All" Text="Voucher No :" WordWrap="false" Font="Arial, 10pt, style=Bold"/>
+          <TableCell Name="Cell2" Border.Lines="All" Text="[Table.VoucherID]" Font="Arial, 10pt"/>
+        </TableRow>
+        <TableRow Name="Row2">
+          <TableCell Name="Cell6" Border.Lines="All" Text="Voucher Date :" WordWrap="false" Font="Arial, 10pt, style=Bold"/>
+          <TableCell Name="Cell7" Border.Lines="All" Text="[Table.VoucherDate]" Format="Custom" Format.Format="dd/MM/yyyy" Font="Arial, 10pt"/>
+        </TableRow>
+      </TableObject>
+      <TableObject Name="Table3" Left="359.1" Top="9.45" Width="349.7" Height="37.8">
+        <TableColumn Name="Column3" Width="118.15"/>
+        <TableColumn Name="Column4" Width="231.55"/>
+        <TableRow Name="Row4">
+          <TableCell Name="Cell44" Border.Lines="All" Text="Document No : " WordWrap="false" Font="Arial, 10pt, style=Bold"/>
+          <TableCell Name="Cell46" Border.Lines="All" Text="[Table.ChequeNo]" Font="Arial, 10pt"/>
+        </TableRow>
+        <TableRow Name="Row5">
+          <TableCell Name="Cell48" Border.Lines="All" Text="Document Date :" WordWrap="false" Font="Arial, 10pt, style=Bold"/>
+          <TableCell Name="Cell50" Border.Lines="All" Text="[Table.ChequeDate]" Format="Custom" Format.Format="dd/MM/yyyy" Font="Arial, 10pt"/>
+        </TableRow>
+      </TableObject>
+      <TableObject Name="Table1" Left="9.45" Top="56.7" Width="699.3" Height="18.9">
+        <TableColumn Name="Column20" Width="103.95"/>
+        <TableColumn Name="Column21" Width="595.35"/>
+        <TableRow Name="Row11" AutoSize="true">
+          <TableCell Name="Cell53" Text="Remarks :" Font="Arial, 10pt, style=Bold"/>
+          <TableCell Name="Cell54" Text="[Table.Remarks]" Font="Arial, 10pt" TextRenderType="HtmlParagraph"/>
+        </TableRow>
+      </TableObject>
+      <TableObject Name="Table1" Left="9.45" Top="85.05" Width="699.31" Height="22.68" Border.Lines="All" Border.Color="Transparent">
+        <TableColumn Name="Column32" Width="101.59"/>
+        <TableColumn Name="Column33" Width="167.74"/>
+        <TableColumn Name="Column34" Width="129.94"/>
+        <TableColumn Name="Column35" Width="111.04"/>
+        <TableColumn Name="Column36" Width="94.5"/>
+        <TableColumn Name="Column37" Width="94.5"/>
+        <TableRow Name="Row14" Height="22.68">
+          <TableCell Name="Cell69" Border.Lines="All" Text="Account Code" VertAlign="Center" WordWrap="false" Font="Arial, 9pt, style=Bold"/>
+          <TableCell Name="Cell70" Border.Lines="All" Text="Account Name" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+          <TableCell Name="Cell71" Border.Lines="All" Text="Cost Center Name" Format="Number" Format.UseLocale="false" Format.DecimalDigits="2" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="1" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+          <TableCell Name="Cell72" Border.Lines="All" Text="Project" Format="Number" Format.UseLocale="false" Format.DecimalDigits="2" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="1" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+          <TableCell Name="Cell73" Border.Lines="All" Text="Debit" Format="Number" Format.UseLocale="false" Format.DecimalDigits="2" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="1" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+          <TableCell Name="Cell74" Border.Lines="All" Text="Credit" Format="Number" Format.UseLocale="false" Format.DecimalDigits="2" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="1" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+        </TableRow>
+      </TableObject>
+      <DataBand Name="Data1" Top="191.33" Width="718.2" Height="22.68" CanGrow="true" DataSource="Table">
+        <TableObject Name="Table1" Left="9.45" Width="699.31" Height="22.68" Border.Lines="All" Border.Color="Transparent" GrowToBottom="true">
+          <TableColumn Name="Column22" Width="101.59"/>
+          <TableColumn Name="Column23" Width="167.74"/>
+          <TableColumn Name="Column24" Width="129.94"/>
+          <TableColumn Name="Column25" Width="111.04"/>
+          <TableColumn Name="Column30" Width="94.5"/>
+          <TableColumn Name="Column31" Width="94.5"/>
+          <TableRow Name="Row12" Height="22.68" AutoSize="true">
+            <TableCell Name="Cell59" Border.Lines="All" Text="[Table.AccountCode]" VertAlign="Center" WordWrap="false" Font="Arial, 8pt"/>
+            <TableCell Name="Cell60" Border.Lines="All" Text="[Table.AccountName]" VertAlign="Center" Font="Arial, 8pt"/>
+            <TableCell Name="Cell61" Border.Lines="All" Text="[Table.CostCenterName]" Format="Number" Format.UseLocale="false" Format.DecimalDigits="2" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="1" VertAlign="Center" Font="Arial, 8pt"/>
+            <TableCell Name="Cell62" Border.Lines="All" Text="[Table.ProjectName]" Format="Number" Format.UseLocale="false" Format.DecimalDigits="2" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="1" VertAlign="Center" Font="Arial, 8pt"/>
+            <TableCell Name="Cell67" Border.Lines="All" Text="[Table.Debit]" Format="Number" Format.UseLocale="false" Format.DecimalDigits="2" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="1" HorzAlign="Right" VertAlign="Center" Font="Arial, 8pt"/>
+            <TableCell Name="Cell68" Border.Lines="All" Text="[Table.Credit]" Format="Number" Format.UseLocale="false" Format.DecimalDigits="2" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="1" HorzAlign="Right" VertAlign="Center" Font="Arial, 8pt"/>
+          </TableRow>
+        </TableObject>
+      </DataBand>
+      <GroupFooterBand Name="GroupFooter1" Top="218.01" Width="718.2" Height="132.3">
+        <TextObject Name="Text3" Left="18.9" Top="103.95" Width="132.3" Height="28.35" Border.Lines="Top" Text="[VoucherFooter1]" HorzAlign="Center" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+        <TextObject Name="Text4" Left="189" Top="103.95" Width="132.3" Height="28.35" Border.Lines="Top" Text="[VoucherFooter2]" HorzAlign="Center" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+        <TextObject Name="Text5" Left="359.1" Top="103.95" Width="132.3" Height="28.35" Border.Lines="Top" Text="[VoucherFooter3]" HorzAlign="Center" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+        <TextObject Name="Text6" Left="529.2" Top="103.95" Width="132.3" Height="28.35" Border.Lines="Top" Text="[VoucherFooter4]" HorzAlign="Center" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+        <TextObject Name="Text7" Left="18.9" Top="85.05" Width="132.3" Height="18.9" Text="[Table.UserName]" HorzAlign="Center" Font="Arial, 9pt"/>
+        <TableObject Name="Table1" Left="9.45" Width="699.31" Height="22.68" Border.Lines="All" Border.Color="Transparent">
+          <TableColumn Name="Column38" Width="101.59"/>
+          <TableColumn Name="Column39" Width="167.74"/>
+          <TableColumn Name="Column40" Width="129.94"/>
+          <TableColumn Name="Column41" Width="111.04"/>
+          <TableColumn Name="Column42" Width="94.5"/>
+          <TableColumn Name="Column43" Width="94.5"/>
+          <TableRow Name="Row15" Height="22.68">
+            <TableCell Name="Cell75" Border.Lines="All" Text="Total" VertAlign="Center" WordWrap="false" Font="Arial, 9pt, style=Bold" ColSpan="4"/>
+            <TableCell Name="Cell76" Border.Lines="All" Text="Account Name" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+            <TableCell Name="Cell77" Border.Lines="All" Text="Cost Center Name" Format="Number" Format.UseLocale="false" Format.DecimalDigits="2" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="1" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+            <TableCell Name="Cell78" Border.Lines="All" Text="Project" Format="Number" Format.UseLocale="false" Format.DecimalDigits="2" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="1" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+            <TableCell Name="Cell79" Border.Lines="All" Text="[TotalDebit]" Format="Number" Format.UseLocale="false" Format.DecimalDigits="2" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="1" HorzAlign="Right" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+            <TableCell Name="Cell80" Border.Lines="All" Text="[TotalCredit]" Format="Number" Format.UseLocale="false" Format.DecimalDigits="2" Format.DecimalSeparator="." Format.GroupSeparator="," Format.NegativePattern="1" HorzAlign="Right" VertAlign="Center" Font="Arial, 9pt, style=Bold"/>
+          </TableRow>
+        </TableObject>
+      </GroupFooterBand>
+    </GroupHeaderBand>
+    <PageFooterBand Name="PageFooter1" Top="354.31" Width="718.2" Height="28.35"/>
+  </ReportPage>
+</Report>
